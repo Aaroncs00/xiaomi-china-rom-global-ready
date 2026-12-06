@@ -1,0 +1,33 @@
+# =====================================================================
+#  APPS PRIORITARIAS — sus notificaciones y llamadas DEBEN llegar
+#  aunque el móvil esté bloqueado.
+#  - Una app por línea (nombre de paquete). Lo que va tras '#' se ignora.
+#  - Si una app no está instalada, se salta sin error.
+#  - Para saber el paquete de una app: opción "Buscar paquete" del menú.
+# =====================================================================
+# --- Mensajería ---
+com.whatsapp                      # WhatsApp
+com.whatsapp.w4b                  # WhatsApp Business
+org.telegram.messenger            # Telegram
+# --- Google ---
+com.google.android.gm             # Gmail
+com.google.android.calendar       # Google Calendar (también necesario para sincronizar el calendario de Xiaomi)
+com.google.android.gms            # Servicios de Google Play (entrega de notificaciones)
+com.google.android.apps.walletnfcrel  # Google Wallet
+# --- Bancos España (solo se aplican si están instalados) ---
+com.bbva.bbvacontigo              # BBVA
+es.bancosantander.apps            # Santander
+es.lacaixa.mov.android            # CaixaBank
+com.imaginbank.app                # imaginBank
+www.ingdirect.nativeframe         # ING
+net.inverline.bancosabadell.officelocator.android  # Sabadell
+com.revolut.revolut               # Revolut
+de.number26.android               # N26
+de.traderepublic.app              # Trade Republic
+# --- Otras ---
+com.discord                       # Discord
+com.linkedin.android              # LinkedIn
+proton.android.pass               # Proton Pass
+es.aeat.pin24h                    # AEAT PIN24H
+com.arlosoft.macrodroid   # necesaria para la macro 'Proteger avisos' (ver GUIA_MACRODROID.md)
+moe.shizuku.privileged.api   # necesaria para la macro 'Proteger avisos' (ver GUIA_MACRODROID.md)

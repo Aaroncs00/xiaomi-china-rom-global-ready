@@ -1,0 +1,25 @@
+# =====================================================================
+#  APPS CHINAS PRESCINDIBLES — se les PROHÍBE ejecutarse en segundo plano.
+#  (HyperOS 4 China no permite desinstalarlas ni desactivarlas sin root.)
+#  NO añadir: com.xiaomi.joyose (rendimiento/temperatura), com.miui.tsmclient (NFC),
+#  com.xiaomi.market (actualiza apps del sistema), com.miui.personalassistant (widgets),
+#  com.miui.hybrid (tarjetas del sistema), com.xiaomi.subscreencenter (pantalla trasera).
+# =====================================================================
+com.miui.analytics                # Telemetría
+com.miui.misightservice           # Telemetría
+com.bsp.catchlog                  # Recogida de logs
+com.miui.bugreport                # Informes de errores
+com.miui.systemAdSolution         # Anuncios del sistema
+com.miui.yellowpage               # Páginas amarillas chinas
+com.xiaomi.minigame               # Minijuegos
+com.miui.contentextension         # Taplus
+com.miui.voiceassist              # Asistente XiaoAI (chino)
+com.miui.voicetrigger             # Palabra de activación XiaoAI
+com.miui.voiceassistoverlay       # XiaoAI
+com.sohu.inputmethod.sogou.xiaomi # Teclado Sogou (usar Gboard)
+com.android.browser               # Navegador Xiaomi
+com.android.quicksearchbox        # Buscador Xiaomi
+com.miui.cleanmaster              # Limpiador
+com.xiaomi.barrage                # Notificaciones flotantes "bullet chat"
+com.miui.vsimcore                 # SIM virtual china
+com.unionpay.tsmservice.mi        # Pagos UnionPay

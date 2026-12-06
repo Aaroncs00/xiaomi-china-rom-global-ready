@@ -1,0 +1,15 @@
+# =====================================================================
+#  APPS A SILENCIAR — se BLOQUEAN sus notificaciones por completo.
+#  Por defecto está vacío: descomenta (quita el '#') las que quieras.
+#  OJO: no pongas aquí el Reloj (alarmas) ni apps de las que quieras avisos.
+# =====================================================================
+# com.instagram.android           # Instagram
+# com.instagram.barcelona         # Threads
+# com.zhiliaoapp.musically        # TikTok
+# com.twitter.android             # X / Twitter
+# com.facebook.katana             # Facebook
+# com.google.android.youtube      # YouTube
+# com.google.android.apps.photos  # Google Fotos
+# com.spotify.music               # Spotify (los controles de reproducción siguen funcionando)
+# com.supercell.brawlstars        # Brawl Stars
+# com.supercell.clashofclans      # Clash of Clans

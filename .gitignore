@@ -1,0 +1,10 @@
+# Datos personales / de cada móvil: NUNCA al repo
+perfiles/*
+!perfiles/.gitkeep
+dispositivos/
+backups/
+capturas/
+*.log
+*_revision.sh
+*.zip
+.DS_Store
