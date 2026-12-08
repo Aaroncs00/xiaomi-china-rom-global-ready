@@ -26,6 +26,9 @@ s ARREGLO_NOTIFICACIONES
 echo "WhatsApp en 'Bloquear apps': $(settings get system locked_apps | grep -c com.whatsapp) (1=sí)"
 echo "WhatsApp en lista blanca:    $(settings get secure immobulus_mode_switch_restrict | grep -c com.whatsapp) (1=sí)"
 echo "Rechazos del congelador a WhatsApp en el log: $(logcat -d 2>/dev/null | grep 'Greezer Denial' | grep -c whatsapp)"
+s LLAMADAS
+echo "Contactos con 'enviar al buzón de voz' (les sale 'no disponible'): $(content query --uri content://com.android.contacts/contacts --projection _id --where "send_to_voicemail=1" 2>/dev/null | grep -c Row)"
+echo "Llamadas bloqueadas por el móvil (últimos 7 días): $(content query --uri content://call_log/calls --projection _id --where "type=6 AND date>$(( ($(date +%s)-604800)*1000 ))" 2>/dev/null | grep -c Row)"
 s CALENDARIO
 content query --uri content://com.android.calendar/calendars --projection account_type:calendar_displayName:visible 2>/dev/null
 s APPS_INSTALADAS; pm list packages -3 | sed 's/package://' | sort
