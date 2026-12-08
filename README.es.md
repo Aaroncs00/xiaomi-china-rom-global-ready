@@ -27,6 +27,7 @@ Debería servir para otros Xiaomi / Redmi / POCO con ROM china y HyperOS 3–4.
 | Apps chinas consumiendo en segundo plano | Bloatware de serie | Les prohíbe el segundo plano |
 | El asistente vuelve a XiaoAI en cada reinicio | HyperOS lo restablece al arrancar | Macro que deja Gemini en el botón de encendido |
 | Google Calendar no se ve en el calendario de Xiaomi ni en la pantalla trasera | Calendarios ocultos por defecto | Los hace visibles |
+| Google Wallet / pago NFC | Funciona con el bootloader bloqueado; algunas ROM chinas solo ofrecen la wallet china como app de pago | [GUIA_WALLET.md](GUIA_WALLET.md): requisitos, arreglo (`13_wallet_nfc.sh`) y qué no tocar |
 
 ## 1. Lo que necesitas
 - Un ordenador **Mac o Linux** con Terminal (en Windows: WSL).
@@ -72,6 +73,8 @@ Si no sabes el nombre de paquete de una app: Menú → opción 9 → `buscar`.
 | `09_comprobar_red_volte.sh` (8) | Durante una llamada: ¿VoLTE? ¿banda 20? | No |
 | `10_voz_navegacion.sh` (12) | Motor de voz de Google para que Waze hable | Sí |
 | `11_proteger_avisos_auto.sh` (13) | Prepara la macro que mantiene protegido Servicios de Google Play | Sí |
+| `12_gemini_asistente.sh` (14) | Gemini en el botón de encendido (+ permisos para MacroDroid) | Sí |
+| `13_wallet_nfc.sh` (15) | Google Wallet como app de pago NFC por defecto (si solo deja la wallet china) | Sí |
 | `99_revertir.sh` (99) | Deshace todo lo que el kit cambió en ESE móvil | Sí |
 
 ## 6. Problemas frecuentes

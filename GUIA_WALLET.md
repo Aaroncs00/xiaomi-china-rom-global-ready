@@ -1,0 +1,35 @@
+# Google Wallet (pago NFC) en un Xiaomi con ROM china
+
+**Funciona sin root.** En el Xiaomi 18 Pro Max chino de pruebas se ha pagado en un datáfono real.
+La clave es **no romper** lo que ya funciona.
+
+## Requisitos
+1. **Bootloader bloqueado y sistema verificado.** Es el estado de fábrica.
+   Si desbloqueas el bootloader o rooteas, Google Wallet (Play Integrity) y la mayoría de apps de bancos dejan de funcionar.
+   `01_diagnostico.sh` lo comprueba (`verifiedbootstate = green`).
+2. **NFC activado:** Ajustes → Más conexiones → NFC.
+3. **Google Wallet como app de pago por defecto:** Ajustes → Más conexiones → NFC → **Pago sin contacto** → Google Wallet.
+   Por ADB se comprueba con: `adb shell settings get secure nfc_payment_default_component`, que debe devolver `com.google.android.gms/...TpHceService`.
+4. **Bloqueo de pantalla con PIN, patrón o huella.** Wallet lo exige.
+5. Añade la tarjeta en Google Wallet. Si el banco pide verificación, hazla dentro de su app.
+
+## Si solo te deja elegir la wallet china
+En algunas ROM chinas, Ajustes → NFC → **Pago sin contacto** solo muestra la wallet de Xiaomi.
+Se arregla fijando Google Wallet por ADB, con el script **`13_wallet_nfc.sh`** (opción 15 del menú) o a mano:
+```bash
+adb shell settings put secure nfc_payment_default_component com.google.android.gms/com.google.android.gms.tapandpay.hce.service.TpHceService
+```
+> ⚠️ Es el valor exacto del móvil de pruebas, donde Wallet paga correctamente en datáfonos. El arreglo **partiendo del problema** todavía no se ha probado en otro móvil; si lo pruebas, cuéntalo en un *issue*.
+
+## Lo que el kit hace (y no hace)
+- Wallet está en `config/apps_prioritarias.txt`, así que el congelador no lo duerme.
+- El kit **no** limita `com.miui.tsmclient` (servicio NFC de Xiaomi) ni los servicios de Google, porque romperían el pago.
+  `config/bloatware_cn.txt` lo deja avisado.
+- Si el pago falla tras ejecutar el script 3 ("limitar apps chinas"), ejecuta `99_revertir.sh` para esa parte y avisa.
+
+## Si no funciona
+| Síntoma | Qué mirar |
+|---|---|
+| "Este dispositivo no cumple los requisitos de seguridad" | ¿Bootloader desbloqueado o root? → no tiene arreglo sin volver a bloquear. |
+| El datáfono no detecta el móvil | NFC desactivado, o la app de pago por defecto no es Wallet. Acerca la parte de arriba de la trasera. |
+| Pide desbloquear el móvil en cada pago | Normal en pagos por encima del límite sin PIN del banco. |

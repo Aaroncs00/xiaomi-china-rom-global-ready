@@ -15,6 +15,8 @@ Lista de lo imprescindible, aprendido configurando un Xiaomi 18 Pro Max chino (d
   Ahora también protege Servicios de Google Play.
 - [ ] **3** Limitar apps chinas · **4** Optimizar · **5** Silenciar apps · **6** Google Calendar.
 - [ ] **12** Voz de navegación: motor de texto a voz para Waze.
+- [ ] **14** Gemini como asistente (opcional).
+- [ ] **15** Google Wallet como app de pago NFC (si en Ajustes solo sale la wallet china).
 - [ ] **13** Protección automática de avisos, y después crea las macros con `GUIA_MACRODROID.md`.
 
 ## C. A mano en el móvil (no se puede por ADB)
@@ -30,7 +32,7 @@ Lista de lo imprescindible, aprendido configurando un Xiaomi 18 Pro Max chino (d
 - [ ] **7** Comprobar notificaciones: un WhatsApp y una llamada con el móvil bloqueado unos minutos.
 - [ ] **8** VoLTE durante una llamada.
 - [ ] Reinicia el móvil y vuelve a pasar el 7. Comprueba también que Shizuku sigue "ejecutándose".
-- [ ] Pago con Google Wallet.
+- [ ] Pago con Google Wallet (requisitos en `GUIA_WALLET.md`).
 
 ## Causas conocidas (por si algo falla)
 | Síntoma | Causa | Arreglo |
