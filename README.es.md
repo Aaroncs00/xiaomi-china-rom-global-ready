@@ -13,6 +13,7 @@ Este kit lo arregla **sin root y sin desbloquear el bootloader**, con scripts AD
 ✅ Sin root · ✅ Google Wallet y bancos siguen funcionando · ✅ Todo reversible (`99_revertir.sh`) · ✅ Guarda el estado original de cada móvil antes de tocar nada
 
 **✅ Probado en: XIAOMI 18 PRO MAX — VERSIÓN CHINA** (nombre interno madrid), HyperOS OS4.0.31.0.XEOCNXM, Android 17, operador español (VoLTE y banda 20 OK).
+También probado en el **Xiaomi 18 Pro — versión china** (nombre interno hongkong, HyperOS OS4.0.33.0.XFRCNXM).
 Debería servir para otros Xiaomi / Redmi / POCO con ROM china y HyperOS 3–4.
 
 ---
@@ -75,6 +76,7 @@ Si no sabes el nombre de paquete de una app: Menú → opción 9 → `buscar`.
 | `11_proteger_avisos_auto.sh` (13) | Prepara la macro que mantiene protegido Servicios de Google Play | Sí |
 | `12_gemini_asistente.sh` (14) | Gemini en el botón de encendido (+ permisos para MacroDroid) | Sí |
 | `13_wallet_nfc.sh` (15) | Google Wallet como app de pago NFC por defecto (si solo deja la wallet china) | Sí |
+| `15_guardian.sh` (17) | **Guardian**: sustituto gratuito y open source de MacroDroid (Termux + Termux:Boot + Shizuku). Mantiene los servicios de Google protegidos del congelador, Gemini en el botón de encendido y la **doble pulsación del botón → Google Wallet** (HyperOS China solo ofrece ahí Mi Pay/Alipay/WeChat). Ver [guardian/GUIA_GUARDIAN.md](guardian/GUIA_GUARDIAN.md) | Sí |
 | `99_revertir.sh` (99) | Deshace todo lo que el kit cambió en ESE móvil | Sí |
 
 ## 6. Problemas frecuentes

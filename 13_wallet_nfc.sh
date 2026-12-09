@@ -5,9 +5,8 @@
 #  solo ofrece la wallet de Xiaomi (Mi Wallet / tsmclient) y no deja
 #  elegir Google Wallet.
 #  SOLUCIÓN: fijar por ADB el servicio de pago de Google (TpHceService).
-#  ⚠️ Valor comprobado en el móvil de pruebas (con Wallet funcionando y
-#  pagos reales en datáfono), pero el arreglo partiendo del problema aún
-#  no se ha probado. Si lo pruebas, abre un issue con el resultado.
+#  ✅ Probado (9-dic-2026) en un Xiaomi 18 Pro chino que venía con la
+#  wallet china por defecto: Google Pay queda seleccionado en Ajustes.
 # =====================================================================
 cd "$(dirname "$0")"; source lib/comun.sh; conectar
 W=com.google.android.apps.walletnfcrel

@@ -1,0 +1,89 @@
+# Guardian: sustituto gratuito y open source de las macros de MacroDroid
+
+**Por qué:** MacroDroid gratis deja de ejecutar las macros cuando se acaban sus "días gratuitos".
+Guardian hace lo mismo que las macros "Proteger avisos" y "Gemini al arrancar", sin apps de pago ni anuncios.
+
+## Qué hace
+- **Al arrancar** (tras 30 s): pone Gemini al mantener pulsado el botón de encendido.
+- **Cada 30 s:**
+  - Si Xiaomi quita *Servicios de Google Play* de la lista protegida del congelador (`MILLET_NO_RESTRICT_APP`), lo vuelve a añadir.
+  - Si HyperOS devuelve el asistente a XiaoAI, vuelve a poner Gemini.
+- Corre con permisos de ADB (uid 2000), no como una app, así que **el congelador de Xiaomi no puede dormirlo**.
+- Registro en `/data/local/tmp/guardian.log`.
+
+## Piezas (todas gratis)
+| Pieza | Para qué | De dónde |
+|---|---|---|
+| `guardian.sh` + `guardian.conf` | El vigilante y su configuración | Este kit → se copian a `/data/local/tmp/` |
+| **Shizuku** | Da permisos de ADB sin cable. Ya arranca solo al encender el móvil. | Play Store |
+| **rish** | Comando de Shizuku para usar esos permisos desde una terminal | Shizuku → "Usar Shizuku en apps de terminal" → Exportar |
+| **Termux** + **Termux:Boot** | Lanzan el guardian al encender el móvil | **F-Droid** (no la versión de Play Store) |
+
+## Instalación paso a paso
+1. **Copiar el guardian al móvil** (con cable, desde el Mac):
+   ```bash
+   adb push guardian/guardian.sh guardian/guardian.conf /data/local/tmp/
+   adb shell chmod 755 /data/local/tmp/guardian.sh
+   adb shell sh /data/local/tmp/guardian.sh start     # ya queda funcionando hasta el próximo reinicio
+   ```
+2. **Instalar F-Droid:** desde https://f-droid.org/F-Droid.apk (descarga → abrir → permitir instalar).
+3. **En F-Droid, instalar Termux y Termux:Boot.**
+   - Abre **Termux:Boot una vez** desde su icono, para que Android le deje ejecutarse al arrancar.
+4. **Exportar rish:** el script `15_guardian.sh` del kit lo extrae solo a `Download/rish`. A mano: abre Shizuku → "Usar Shizuku en apps de terminal" → Exportar archivos → elige una carpeta, por ejemplo `Download/rish`.
+5. **En Termux** (copiar y pegar):
+   ```bash
+   termux-setup-storage                         # aceptar permiso de almacenamiento
+   mkdir -p ~/bin ~/.termux/boot
+   cp ~/storage/downloads/rish/rish ~/storage/downloads/rish/rish_shizuku.dex ~/bin/
+   sed -i 's/PKG/com.termux/' ~/bin/rish 2>/dev/null; chmod 700 ~/bin/rish
+   cat > ~/.termux/boot/guardian << 'X'
+   #!/data/data/com.termux/files/usr/bin/sh
+   sleep 40     # espera a que Shizuku esté listo
+   ~/bin/rish -c 'sh /data/local/tmp/guardian.sh start'
+   X
+   chmod 700 ~/.termux/boot/guardian
+   ~/bin/rish -c 'sh /data/local/tmp/guardian.sh status'
+   ```
+   La primera vez, Shizuku pregunta **"¿Permitir Termux?"** → **Permitir siempre**.
+6. **Batería y candado:** pon **Termux**, **Termux:Boot** y **Shizuku** en **"Sin restricciones"**: Ajustes → Apps → (app) → Batería, pulsando primero "Ahorro" y luego "Sin restricciones". Ponles también el **candado** en la multitarea.
+6b. **Xiaomi: inicio automático.** Sin él, Termux:Boot no actúa al arrancar. Por ADB:
+   `for p in com.termux com.termux.boot moe.shizuku.privileged.api; do adb shell cmd appops set $p 10008 allow; done`
+6c. **Android 17 bloquea instalar Termux** ("Unsafe app blocked": hecho para Android 9). Hay que instalarlo por ADB **solo a estas dos apps**:
+   `adb shell pm install -r --bypass-low-target-sdk-block /data/local/tmp/com.termux_1002.apk` (y lo mismo con `com.termux.boot_1000.apk`).
+   APKs oficiales: https://f-droid.org/repo/com.termux_1002.apk y https://f-droid.org/repo/com.termux.boot_1000.apk
+7. **Comprobar:** reinicia el móvil, espera 1–2 minutos y ejecuta en Termux:
+   `~/bin/rish -c 'sh /data/local/tmp/guardian.sh status'` → debe decir **ACTIVO**.
+8. Cuando todo funcione, **desactiva o desinstala MacroDroid**.
+
+## Comandos útiles
+| Qué | Comando (desde Termux con `~/bin/rish -c '...'`, o desde el Mac con `adb shell`) |
+|---|---|
+| Estado | `sh /data/local/tmp/guardian.sh status` |
+| Parar | `sh /data/local/tmp/guardian.sh stop` |
+| Arrancar | `sh /data/local/tmp/guardian.sh start` |
+| Ver registro | `cat /data/local/tmp/guardian.log` |
+
+Para proteger más apps del sistema, añádelas a `PROTEGER` en `guardian.conf`.
+Las apps normales no hacen falta aquí: basta con ponerlas en "Sin restricciones".
+
+## Problemas encontrados (y solución) — móvil de pruebas, 9-dic-2026
+| Síntoma | Causa | Solución |
+|---|---|---|
+| "Unsafe app blocked" al instalar Termux | Android 17 bloquea apps hechas para Android 9 | `pm install --bypass-low-target-sdk-block` (solo Termux y Termux:Boot) |
+| Brave no descarga el APK, sin error | Aviso "El archivo puede ser dañino" escondido | Pulsar "Descargar igualmente" |
+| Tras el 1er reinicio, el guardian no arranca y rish da "Request timeout" | Shizuku vuelve a pedir permiso para Termux (el primero no se guardó) | Conceder "Permitir siempre" otra vez; el script reintenta solo durante ~2,5 min. En el 2º reinicio ya arranca solo |
+| Comprobar permisos de Shizuku | La pantalla "Authorized N apps" puede salir desactualizada | Mirar `/data/user_de/0/com.android.shell/shizuku.json` |
+
+**Resultado verificado:** tras reiniciar, el guardian arranca solo en ~40 s, sin avisos.
+
+## Doble pulsación del botón de encendido → Google Wallet
+HyperOS China solo ofrece Mi Pay, Alipay o WeChat en *Ajustes → Ajustes adicionales → Accesos directos por gestos → Pulsa dos veces el Botón de encendido*. Google Wallet no aparece, pero el sistema acepta un valor oculto:
+
+```sh
+settings put system double_click_power_key launch_QAW_wallet   # abre la wallet predeterminada (Quick Access Wallet)
+settings put secure double_tap_power_button_gesture_enabled 1
+settings put secure double_tap_power_button_gesture 1
+```
+
+Con `WALLET_DOBLE=1` en `guardian.conf`, el guardian lo restablece si HyperOS lo cambia. No elijas otra opción en ese menú de Ajustes: el guardian la pisaría a los 30 s.
+> Ojo: poner `double_click_power_key=none` **no** funciona con el botón físico (HyperOS se queda la pulsación); hay que usar `launch_QAW_wallet`.

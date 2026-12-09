@@ -19,7 +19,7 @@ Se arregla fijando Google Wallet por ADB, con el script **`13_wallet_nfc.sh`** (
 ```bash
 adb shell settings put secure nfc_payment_default_component com.google.android.gms/com.google.android.gms.tapandpay.hce.service.TpHceService
 ```
-> ⚠️ Es el valor exacto del móvil de pruebas, donde Wallet paga correctamente en datáfonos. El arreglo **partiendo del problema** todavía no se ha probado en otro móvil; si lo pruebas, cuéntalo en un *issue*.
+> ✅ Probado el 9-dic-2026 en un Xiaomi 18 Pro chino (M610BB) que venía con la wallet china por defecto (`ESEWalletDummyService`): tras el comando, Ajustes → Pagos sin contacto muestra **Google Pay** seleccionado.
 
 ## Lo que el kit hace (y no hace)
 - Wallet está en `config/apps_prioritarias.txt`, así que el congelador no lo duerme.
