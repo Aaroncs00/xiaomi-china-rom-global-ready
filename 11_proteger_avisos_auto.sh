@@ -1,6 +1,8 @@
 #!/bin/bash
 # =====================================================================
 #  11 — PROTECCIÓN AUTOMÁTICA DE AVISOS (MacroDroid + Shizuku) [6-dic-2026]
+#  ⚠️ ANTIGUO: sustituido por el GUARDIAN (opción 17, guardian/GUIA_GUARDIAN.md),
+#  porque MacroDroid gratis deja de ejecutar macros al acabarse sus días gratis.
 #  PROBLEMA: el congelador de HyperOS China congela "Servicios de Google
 #  Play" (canal de TODOS los avisos FCM) con la pantalla apagada ->
 #  WhatsApp/llamadas fallan "a veces". Se arregla añadiéndolo a
@@ -10,7 +12,7 @@
 #  REQUISITOS: MacroDroid + Shizuku instalados (Play Store). Ver
 #  GUIA_MACRODROID.md para crear las macros a mano (una vez).
 # =====================================================================
-cd "$(dirname "$0")"; source lib/comun.sh; conectar
+cd "$(dirname "$0")"; source lib/comun.sh; warn "Opción antigua: lo recomendado ahora es el guardian (opción 17)."; conectar
 info "Copiando el script al móvil (/data/local/tmp/proteger_avisos.sh)..."
 adb push extra/proteger_avisos.sh /data/local/tmp/proteger_avisos.sh >/dev/null && adb shell chmod 755 /data/local/tmp/proteger_avisos.sh
 adb shell sh /data/local/tmp/proteger_avisos.sh

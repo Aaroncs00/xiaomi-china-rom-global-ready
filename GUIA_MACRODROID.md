@@ -1,5 +1,8 @@
 # Guía MacroDroid + Shizuku (Xiaomi ROM china)
 
+> ⚠️ **Guía antigua.** La versión gratuita de MacroDroid deja de ejecutar macros cuando se acaban sus días gratis. Usa el **[Guardian](guardian/GUIA_GUARDIAN.md)** (opción 17 del menú), que hace lo mismo gratis y sin anuncios. Esta guía se mantiene solo como referencia.
+
+
 Hacen falta dos macros. Se crean una sola vez a mano y luego funcionan solas, también después de reiniciar.
 La versión gratuita de MacroDroid permite hasta 5 macros y solo usamos 2. Los anuncios salen al abrir la app, nunca cuando una macro se ejecuta.
 

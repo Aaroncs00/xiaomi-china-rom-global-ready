@@ -23,3 +23,13 @@ com.miui.cleanmaster              # Limpiador
 com.xiaomi.barrage                # Notificaciones flotantes "bullet chat"
 com.miui.vsimcore                 # SIM virtual china
 com.unionpay.tsmservice.mi        # Pagos UnionPay
+# --- Vistas también en otros Xiaomi chinos (dic 2026) ---
+com.xiaomi.youpin                 # Tienda Youpin
+com.xiaomi.shop                   # Xiaomi Shop
+com.miui.newhome                  # Novedades / feed chino
+com.duokan.reader                 # Lector Duokan
+com.mfashiongallery.emag          # Carrusel de fondos de bloqueo (anuncios)
+com.xiaomi.vipaccount             # Xiaomi VIP
+com.miui.virtualsim               # SIM virtual china
+com.baidu.input_mi                # Teclado Baidu (solo si no es el teclado en uso)
+com.iflytek.inputmethod.miui      # Teclado iFlytek (solo si no es el teclado en uso)

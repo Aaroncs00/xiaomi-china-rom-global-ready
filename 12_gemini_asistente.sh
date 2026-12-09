@@ -3,9 +3,10 @@
 #  12 — GEMINI COMO ASISTENTE (mantener pulsado el botón de encendido)
 #  PROBLEMA: en la ROM china, HyperOS vuelve a poner XiaoAI como asistente
 #  en CADA arranque (voice_interaction_service y power_button_long_press).
-#  SOLUCIÓN: 1) este script lo aplica ya y da permisos a MacroDroid;
-#            2) la macro "Gemini al arrancar" (GUIA_MACRODROID.md) lo
-#               vuelve a aplicar 30 s después de cada reinicio.
+#  SOLUCIÓN: 1) este script lo aplica ya (ajustes + rol de asistente);
+#            2) el GUARDIAN (opción 17, GEMINI=1) lo vuelve a aplicar
+#               tras cada reinicio. (Antes: macro de MacroDroid.)
+#  NOTA: hay que abrir la app Google una vez antes, o HyperOS lo rechaza.
 #  LIMITACIONES CONOCIDAS (ROM china, sin root):
 #   - El botón de IA solo admite: nada / memoria IA / silencio. Gemini NO.
 #   - "Hey Google" aparece como "no disponible en este dispositivo".
@@ -28,11 +29,13 @@ settings put global power_button_long_press 5
 settings put system long_press_power_key launch_google_search
 echo "  · Asistente: $(settings get secure voice_interaction_service)"
 echo "  · Pulsación larga encendido: $(settings get global power_button_long_press) / $(settings get system long_press_power_key)"
+cmd role add-role-holder android.app.role.ASSISTANT com.google.android.googlequicksearchbox 0 2>/dev/null
+echo "  · Rol de asistente: $(cmd role get-role-holders android.app.role.ASSISTANT)"
 PHONE
-M=com.arlosoft.macrodroid
+M=com.arlosoft.macrodroid   # compatibilidad: si aún usas MacroDroid, se le dan los permisos
 if adb shell pm list packages $M | grep -q "package:$M$"; then
   adb shell pm grant $M android.permission.WRITE_SECURE_SETTINGS && ok "MacroDroid: permiso WRITE_SECURE_SETTINGS concedido"
   adb shell cmd appops set $M WRITE_SETTINGS allow; adb shell cmd appops set $M 10008 allow
-else warn "Instala MacroDroid (Play Store) y vuelve a ejecutar este script: sin la macro, Gemini se pierde al reiniciar."; fi
+fi
 ok "Gemini activo: mantén pulsado el botón de encendido."
-info "Para que sobreviva a los reinicios: crea la macro 'Gemini al arrancar' (GUIA_MACRODROID.md, sección 2)."
+info "Para que sobreviva a los reinicios: instala el guardian (opción 17, guardian/GUIA_GUARDIAN.md)."

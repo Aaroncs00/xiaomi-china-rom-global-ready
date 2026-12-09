@@ -3,11 +3,17 @@
 **Por qué:** MacroDroid gratis deja de ejecutar las macros cuando se acaban sus "días gratuitos".
 Guardian hace lo mismo que las macros "Proteger avisos" y "Gemini al arrancar", sin apps de pago ni anuncios.
 
+**Índice:** [Qué hace](#qué-hace) · [Piezas](#piezas-todas-gratis) · [Instalación](#instalación-paso-a-paso) · [Comandos](#comandos-útiles) · [Problemas](#problemas-encontrados-y-solución--móvil-de-pruebas-9-dic-2026) · [Wallet con doble pulsación](#doble-pulsación-del-botón-de-encendido--google-wallet) · [Modo dormida](#modo-dormida-para-apps-chinas-dormir) · [Asistente](#asistente)
+
+> Instalación rápida: menú **opción 17** (`15_guardian.sh`) copia el guardian al móvil, extrae `rish` y deja el instalador de Termux en `Descargas/guardian/`. Luego solo hay que seguir los pasos 2–7.
+
 ## Qué hace
 - **Al arrancar** (tras 30 s): pone Gemini al mantener pulsado el botón de encendido.
 - **Cada 30 s:**
-  - Si Xiaomi quita *Servicios de Google Play* de la lista protegida del congelador (`MILLET_NO_RESTRICT_APP`), lo vuelve a añadir.
+  - Si Xiaomi quita *Servicios de Google Play* (u otras apps de `PROTEGER`) de la lista protegida del congelador (`MILLET_NO_RESTRICT_APP`), las vuelve a añadir.
   - Si HyperOS devuelve el asistente a XiaoAI, vuelve a poner Gemini.
+  - Opcional (`WALLET_DOBLE=1`): doble pulsación del botón de encendido → Google Wallet.
+- **Cada ~5 min** (opcional, `DORMIR="..."`): mantiene dormidas las apps chinas que no se pueden borrar.
 - Corre con permisos de ADB (uid 2000), no como una app, así que **el congelador de Xiaomi no puede dormirlo**.
 - Registro en `/data/local/tmp/guardian.log`.
 
@@ -73,6 +79,11 @@ Las apps normales no hacen falta aquí: basta con ponerlas en "Sin restricciones
 | Brave no descarga el APK, sin error | Aviso "El archivo puede ser dañino" escondido | Pulsar "Descargar igualmente" |
 | Tras el 1er reinicio, el guardian no arranca y rish da "Request timeout" | Shizuku vuelve a pedir permiso para Termux (el primero no se guardó) | Conceder "Permitir siempre" otra vez; el script reintenta solo durante ~2,5 min. En el 2º reinicio ya arranca solo |
 | Comprobar permisos de Shizuku | La pantalla "Authorized N apps" puede salir desactualizada | Mirar `/data/user_de/0/com.android.shell/shizuku.json` |
+| Al emparejar Shizuku no salen los botones de la notificación para meter el código | El estilo de notificaciones "Clásico" de HyperOS esconde las acciones | Ajustes → Notificaciones y barra de estado → Estilo → **Android** mientras emparejas; luego vuelve a "Clásico" |
+| `INSTALL_FAILED_USER_RESTRICTED` al instalar por cable | HyperOS pide confirmar en pantalla cada instalación por USB | Pulsar **"Instalar"** en el móvil |
+| "Depuración inalámbrica: no se permite en esta red" | La WiFi no está marcada como de confianza | Activarla a mano en Ajustes y aceptar **"Permitir siempre en esta red"** |
+
+> **Limitación:** Shizuku arranca solo mediante la *depuración inalámbrica*, que solo funciona en WiFi de confianza. Si el móvil se reinicia fuera de casa, el guardian no arranca hasta volver a esa WiFi (o conectarlo por cable). Mientras tanto todo sigue funcionando; solo se pierde la reparación automática.
 
 **Resultado verificado:** tras reiniciar, el guardian arranca solo en ~40 s, sin avisos.
 
