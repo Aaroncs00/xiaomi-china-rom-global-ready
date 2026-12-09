@@ -87,3 +87,14 @@ settings put secure double_tap_power_button_gesture 1
 
 Con `WALLET_DOBLE=1` en `guardian.conf`, el guardian lo restablece si HyperOS lo cambia. No elijas otra opción en ese menú de Ajustes: el guardian la pisaría a los 30 s.
 > Ojo: poner `double_click_power_key=none` **no** funciona con el botón físico (HyperOS se queda la pulsación); hay que usar `launch_QAW_wallet`.
+
+## Modo dormida para apps chinas (`DORMIR`)
+HyperOS China no deja desinstalar ni desactivar sus apps del sistema sin root (`Cannot disable system packages` / `only root can delete system app`). Lo más que se puede hacer es dormirlas: sin segundo plano, sin inicio automático y en el cubo `restricted`.
+
+Pon los paquetes en `DORMIR="..."` dentro de `guardian.conf`. Cada ~5 min el guardian vuelve a aplicar el modo dormida si Xiaomi lo deshace y cierra las que el sistema arranca al encender.
+> Algunas (telemetría, anuncios del sistema, navegador y buscador de Xiaomi) las relanza el propio sistema al instante: siguen sin permiso de segundo plano, pero no se pueden mantener cerradas sin root.
+
+Las apps chinas que **no son del sistema** sí se pueden quitar para el usuario: `pm uninstall --user 0 <paquete>` (se recupera con `cmd package install-existing <paquete>`). Algunas devuelven `Failure [-1000]` porque Xiaomi las protege: esas, a `DORMIR`.
+
+## Asistente
+Además de los ajustes de Gemini, el guardian comprueba el **rol de asistente** de Android (`cmd role get-role-holders android.app.role.ASSISTANT`), que en la ROM china puede seguir apuntando a XiaoAI aunque el botón abra Gemini.

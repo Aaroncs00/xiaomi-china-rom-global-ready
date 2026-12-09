@@ -5,6 +5,8 @@
 #  congelador de Xiaomi no puede dormirlo. Se lanza al arrancar con
 #  Termux:Boot (ver GUIA_GUARDIAN.md).
 #   1) Al arrancar (tras 30 s): Gemini en el botón de encendido.
+#   (opcional) DORMIR="pkg ...": apps en modo dormida (sin segundo plano, sin
+#      inicio automático, cubo "restricted"); se revisa cada ~5 min.
 #   (opcional) WALLET_DOBLE=1: doble pulsación del botón de encendido → Google Wallet.
 #   2) Cada 30 s: si Xiaomi quita Servicios de Google Play (u otras apps
 #      de PROTEGER) de MILLET_NO_RESTRICT_APP, las vuelve a añadir; y si
@@ -13,7 +15,7 @@
 # =====================================================================
 DIR=/data/local/tmp; LOG=$DIR/guardian.log; PIDF=$DIR/guardian.pid
 CONF=$DIR/guardian.conf          # opcional: PROTEGER="..." GEMINI=1 INTERVALO=30
-PROTEGER="com.google.android.gms"; GEMINI=1; WALLET_DOBLE=0; INTERVALO=30
+PROTEGER="com.google.android.gms"; GEMINI=1; WALLET_DOBLE=0; DORMIR=""; INTERVALO=30
 [ -f "$CONF" ] && . "$CONF"
 G=com.google.android.googlequicksearchbox
 VIS="$G/com.google.android.voiceinteraction.GsaVoiceInteractionService"
@@ -38,7 +40,8 @@ log "guardian iniciado (uid=$(id -u), proteger: $PROTEGER, gemini=$GEMINI)"
 gemini(){
   [ "$GEMINI" = 1 ] || return 0
   pm list packages $G | grep -q "package:$G$" || return 0
-  if [ "$(settings get secure voice_interaction_service)" != "$VIS" ] || [ "$(settings get global power_button_long_press)" != 5 ]; then
+  if [ "$(settings get secure voice_interaction_service)" != "$VIS" ] || [ "$(settings get global power_button_long_press)" != 5 ] || ! cmd role get-role-holders android.app.role.ASSISTANT 2>/dev/null | grep -q "$G"; then
+    cmd role add-role-holder android.app.role.ASSISTANT $G 0 >/dev/null 2>&1
     settings put secure voice_interaction_service "$VIS"
     settings put secure voice_recognition_service "$VRS"
     settings put secure assistant "$VIS"
@@ -58,6 +61,22 @@ wallet(){
     log "Doble pulsación del botón de encendido → Google Wallet restablecida"
   fi
 }
+dormir(){
+  [ -n "$DORMIR" ] || return 0
+  N=0
+  for P in $DORMIR; do
+    pm path "$P" >/dev/null 2>&1 || continue
+    if [ "$(cmd appops get $P RUN_ANY_IN_BACKGROUND 2>/dev/null | grep -oE 'ignore' | head -1)" != ignore ]; then
+      cmd appops set $P RUN_ANY_IN_BACKGROUND ignore; cmd appops set $P RUN_IN_BACKGROUND ignore
+      cmd appops set $P 10008 ignore 2>/dev/null
+      am set-standby-bucket $P restricted 2>/dev/null   # el cubo puede no aplicarse a apps del sistema
+      am force-stop $P; N=$((N+1))
+    elif pidof "$P" >/dev/null 2>&1; then
+      am force-stop $P                # el sistema las arranca al encender: se cierran (algunas las relanza el sistema)
+    fi
+  done
+  [ $N -gt 0 ] && log "modo dormida reaplicado a $N apps"
+}
 proteger(){
   M=$(settings get system MILLET_NO_RESTRICT_APP); [ "$M" = null ] && M=""
   N="$M"; ADD=""
@@ -67,4 +86,5 @@ proteger(){
 
 # Tras arrancar el móvil, HyperOS resetea el asistente unos segundos después
 UP=$(cut -d. -f1 /proc/uptime); [ "$UP" -lt 120 ] && sleep 30
-while true; do proteger; gemini; wallet; sleep $INTERVALO; done
+I=0
+while true; do proteger; gemini; wallet; [ $((I % 10)) = 0 ] && dormir; I=$((I+1)); sleep $INTERVALO; done

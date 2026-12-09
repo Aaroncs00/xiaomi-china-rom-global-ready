@@ -77,7 +77,7 @@ To find an app's package name: Menu → option 9 → `buscar` (search).
 | `11_proteger_avisos_auto.sh` (13) | Sets up the macro that keeps Google Play Services protected | Yes |
 | `12_gemini_asistente.sh` (14) | Gemini on the power button (+ MacroDroid permissions) | Yes |
 | `13_wallet_nfc.sh` (15) | Sets Google Wallet as default NFC payment app (when only the Chinese wallet is offered) | Yes |
-| `15_guardian.sh` (17) | **Guardian**: free, open-source replacement for MacroDroid (Termux + Termux:Boot + Shizuku). Keeps Google services protected from the freezer, Gemini on the power button and **double-press power → Google Wallet** (HyperOS China only offers Mi Pay/Alipay/WeChat there). See [guardian/GUIA_GUARDIAN.md](guardian/GUIA_GUARDIAN.md) | Yes |
+| `15_guardian.sh` (17) | **Guardian**: free, open-source replacement for MacroDroid (Termux + Termux:Boot + Shizuku). Keeps Google services protected from the freezer, puts non-removable Chinese apps to sleep, keeps Gemini as assistant on the power button and **double-press power → Google Wallet** (HyperOS China only offers Mi Pay/Alipay/WeChat there). See [guardian/GUIA_GUARDIAN.md](guardian/GUIA_GUARDIAN.md) | Yes |
 | `99_revertir.sh` (99) | Undoes everything the kit changed on THAT phone | Yes |
 
 ## 6. Troubleshooting
