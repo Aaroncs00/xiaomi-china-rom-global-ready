@@ -14,6 +14,8 @@ Guardian hace lo mismo que las macros "Proteger avisos" y "Gemini al arrancar", 
   - Si HyperOS devuelve el asistente a XiaoAI, vuelve a poner Gemini.
   - Opcional (`WALLET_DOBLE=1`): doble pulsación del botón de encendido → Google Wallet.
 - **Cada ~5 min** (opcional, `DORMIR="..."`): mantiene dormidas las apps chinas que no se pueden borrar.
+- Vuelve a poner el **candado de la multitarea** a las apps de `PROTEGER` si HyperOS lo quita.
+- Opcional (`ABRIR_AL_ARRANCAR="..."`): tras encender el móvil, abre esas apps un momento y vuelve al inicio (p. ej. Spotify, para que el botón play del casco la despierte).
 - Corre con permisos de ADB (uid 2000), no como una app, así que **el congelador de Xiaomi no puede dormirlo**.
 - Registro en `/data/local/tmp/guardian.log`.
 
@@ -57,6 +59,8 @@ Guardian hace lo mismo que las macros "Proteger avisos" y "Gemini al arrancar", 
 6c. **Android 17 bloquea instalar Termux** ("Unsafe app blocked": hecho para Android 9). Hay que instalarlo por ADB **solo a estas dos apps**:
    `adb shell pm install -r --bypass-low-target-sdk-block /data/local/tmp/com.termux_1002.apk` (y lo mismo con `com.termux.boot_1000.apk`).
    APKs oficiales: https://f-droid.org/repo/com.termux_1002.apk y https://f-droid.org/repo/com.termux.boot_1000.apk
+> **Vigilante (dic 2026):** el script de Termux:Boot que crea `instalar_en_termux.sh` ya no se rinde a los 2,5 min: comprueba el guardian cada 5 min y lo relanza si se cae; si Shizuku no arranca (reinicio fuera de una WiFi de confianza) reintenta sin límite y, a los 10 min, **abre la app Shizuku** para que pulses *Iniciar*. Registro: `~/vigilante.log` en Termux.
+
 7. **Comprobar:** reinicia el móvil, espera 1–2 minutos y ejecuta en Termux:
    `~/bin/rish -c 'sh /data/local/tmp/guardian.sh status'` → debe decir **ACTIVO**.
 8. Cuando todo funcione, **desactiva o desinstala MacroDroid**.
@@ -109,3 +113,8 @@ Las apps chinas que **no son del sistema** sí se pueden quitar para el usuario:
 
 ## Asistente
 Además de los ajustes de Gemini, el guardian comprueba el **rol de asistente** de Android (`cmd role get-role-holders android.app.role.ASSISTANT`), que en la ROM china puede seguir apuntando a XiaoAI aunque el botón abra Gemini.
+
+## Consejos para que no falle nunca
+- **Más WiFi de confianza:** Shizuku arranca solo en cualquier WiFi donde hayas aceptado "Permitir siempre en esta red" en la depuración inalámbrica (casa, trabajo, familia…). Cuantas más, menos veces dependerás de pulsar *Iniciar*.
+- **No cierres deslizando** (multitarea) las apps que dependan de una conexión Bluetooth continua: HyperOS las mata aunque tengan candado. Usa el botón X de "cerrar todo", que respeta el candado.
+- **Nunca "Forzar detención"** a Termux, Shizuku ni a las apps protegidas.

@@ -7,6 +7,9 @@
 #   1) Al arrancar (tras 30 s): Gemini en el botón de encendido.
 #   (opcional) DORMIR="pkg ...": apps en modo dormida (sin segundo plano, sin
 #      inicio automático, cubo "restricted"); se revisa cada ~5 min.
+#   (opcional) ABRIR_AL_ARRANCAR="pkg ...": tras encender el móvil, abre esas apps un
+#      momento y vuelve al inicio (p. ej. Spotify, para que el botón play de unos
+#      auriculares la despierte sin abrirla a mano).
 #   (opcional) WALLET_DOBLE=1: doble pulsación del botón de encendido → Google Wallet.
 #   2) Cada 30 s: si Xiaomi quita Servicios de Google Play (u otras apps
 #      de PROTEGER) de MILLET_NO_RESTRICT_APP, las vuelve a añadir; y si
@@ -15,7 +18,7 @@
 # =====================================================================
 DIR=/data/local/tmp; LOG=$DIR/guardian.log; PIDF=$DIR/guardian.pid
 CONF=$DIR/guardian.conf          # opcional: PROTEGER="..." GEMINI=1 INTERVALO=30
-PROTEGER="com.google.android.gms"; GEMINI=1; WALLET_DOBLE=0; DORMIR=""; INTERVALO=30
+PROTEGER="com.google.android.gms"; GEMINI=1; WALLET_DOBLE=0; DORMIR=""; ABRIR_AL_ARRANCAR=""; INTERVALO=30
 [ -f "$CONF" ] && . "$CONF"
 G=com.google.android.googlequicksearchbox
 VIS="$G/com.google.android.voiceinteraction.GsaVoiceInteractionService"
@@ -82,9 +85,29 @@ proteger(){
   N="$M"; ADD=""
   for P in $PROTEGER; do case ", $N," in *", $P,"*) ;; *) [ -n "$N" ] && N="$N, "; N="$N$P"; ADD="$ADD $P";; esac; done
   [ -n "$ADD" ] && { settings put system MILLET_NO_RESTRICT_APP "$N"; log "re-añadido a la lista protegida:$ADD"; }
+  # Candado de la multitarea (locked_apps): HyperOS a veces lo reescribe y quita apps
+  L=$(settings get system locked_apps); LADD=""
+  case "$L" in *'{"u":0,"pkgs":['*)
+    for P in $PROTEGER; do
+      case "$L" in *"\"$P\""*) ;; *) L=$(echo "$L" | sed "s/{\"u\":0,\"pkgs\":\[/{\"u\":0,\"pkgs\":[\"$P\",/"); LADD="$LADD $P";; esac; done
+    [ -n "$LADD" ] && { settings put system locked_apps "$L"; log "candado repuesto:$LADD"; };;
+  esac
+}
+
+abrir_al_arrancar(){
+  [ -n "$ABRIR_AL_ARRANCAR" ] || return 0
+  for P in $ABRIR_AL_ARRANCAR; do
+    pidof "$P" >/dev/null 2>&1 && continue
+    A=$(cmd package resolve-activity --brief -c android.intent.category.LAUNCHER "$P" 2>/dev/null | tail -1)
+    case "$A" in */*) am start -n "$A" >/dev/null 2>&1; sleep 4
+      am start -a android.intent.action.MAIN -c android.intent.category.HOME >/dev/null 2>&1
+      log "abierta al arrancar: $P";; esac
+  done
 }
 
 # Tras arrancar el móvil, HyperOS resetea el asistente unos segundos después
 UP=$(cut -d. -f1 /proc/uptime); [ "$UP" -lt 120 ] && sleep 30
+# (el guardian arranca tras el primer desbloqueo; si es en los primeros 15 min, abre las apps)
+[ "$(cut -d. -f1 /proc/uptime)" -lt 900 ] && abrir_al_arrancar
 I=0
 while true; do proteger; gemini; wallet; [ $((I % 10)) = 0 ] && dormir; I=$((I+1)); sleep $INTERVALO; done
