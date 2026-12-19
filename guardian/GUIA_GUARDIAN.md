@@ -15,6 +15,7 @@ Guardian hace lo mismo que las macros "Proteger avisos" y "Gemini al arrancar", 
   - Opcional (`WALLET_DOBLE=1`): doble pulsación del botón de encendido → Google Wallet.
 - **Cada ~5 min** (opcional, `DORMIR="..."`): mantiene dormidas las apps chinas que no se pueden borrar.
 - Vuelve a poner el **candado de la multitarea** a las apps de `PROTEGER` si HyperOS lo quita.
+- Opcional (`BOTON_PLAY="paquete/receptor"`): el botón play de los auriculares o del casco siempre despierta esa app (p. ej. Spotify), aunque tras un reinicio Android lo haya olvidado.
 - Opcional (`ABRIR_AL_ARRANCAR="..."`): tras encender el móvil, abre esas apps un momento y vuelve al inicio (p. ej. Spotify, para que el botón play del casco la despierte).
 - Corre con permisos de ADB (uid 2000), no como una app, así que **el congelador de Xiaomi no puede dormirlo**.
 - Registro en `/data/local/tmp/guardian.log`.

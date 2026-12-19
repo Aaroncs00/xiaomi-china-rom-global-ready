@@ -10,6 +10,8 @@
 #   (opcional) ABRIR_AL_ARRANCAR="pkg ...": tras encender el móvil, abre esas apps un
 #      momento y vuelve al inicio (p. ej. Spotify, para que el botón play de unos
 #      auriculares la despierte sin abrirla a mano).
+#   (opcional) BOTON_PLAY="paquete/receptor": el botón play de auriculares/casco
+#      siempre despierta esa app aunque no haya música sonando (p. ej. Spotify).
 #   (opcional) WALLET_DOBLE=1: doble pulsación del botón de encendido → Google Wallet.
 #   2) Cada 30 s: si Xiaomi quita Servicios de Google Play (u otras apps
 #      de PROTEGER) de MILLET_NO_RESTRICT_APP, las vuelve a añadir; y si
@@ -18,7 +20,7 @@
 # =====================================================================
 DIR=/data/local/tmp; LOG=$DIR/guardian.log; PIDF=$DIR/guardian.pid
 CONF=$DIR/guardian.conf          # opcional: PROTEGER="..." GEMINI=1 INTERVALO=30
-PROTEGER="com.google.android.gms"; GEMINI=1; WALLET_DOBLE=0; DORMIR=""; ABRIR_AL_ARRANCAR=""; INTERVALO=30
+PROTEGER="com.google.android.gms"; GEMINI=1; WALLET_DOBLE=0; DORMIR=""; ABRIR_AL_ARRANCAR=""; BOTON_PLAY=""; INTERVALO=30
 [ -f "$CONF" ] && . "$CONF"
 G=com.google.android.googlequicksearchbox
 VIS="$G/com.google.android.voiceinteraction.GsaVoiceInteractionService"
@@ -80,6 +82,11 @@ dormir(){
   done
   [ $N -gt 0 ] && log "modo dormida reaplicado a $N apps"
 }
+boton_play(){
+  [ -n "$BOTON_PLAY" ] || return 0
+  case "$(settings get secure media_button_receiver)" in "$BOTON_PLAY"*) ;;
+    *) settings put secure media_button_receiver "$BOTON_PLAY,0,1"; log "botón play devuelto a ${BOTON_PLAY%%/*}";; esac
+}
 proteger(){
   M=$(settings get system MILLET_NO_RESTRICT_APP); [ "$M" = null ] && M=""
   N="$M"; ADD=""
@@ -110,4 +117,4 @@ UP=$(cut -d. -f1 /proc/uptime); [ "$UP" -lt 120 ] && sleep 30
 # (el guardian arranca tras el primer desbloqueo; si es en los primeros 15 min, abre las apps)
 [ "$(cut -d. -f1 /proc/uptime)" -lt 900 ] && abrir_al_arrancar
 I=0
-while true; do proteger; gemini; wallet; [ $((I % 10)) = 0 ] && dormir; I=$((I+1)); sleep $INTERVALO; done
+while true; do proteger; gemini; wallet; boton_play; [ $((I % 10)) = 0 ] && dormir; I=$((I+1)); sleep $INTERVALO; done
