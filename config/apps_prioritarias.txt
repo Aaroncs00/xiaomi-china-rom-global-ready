@@ -29,5 +29,5 @@ com.discord                       # Discord
 com.linkedin.android              # LinkedIn
 proton.android.pass               # Proton Pass
 es.aeat.pin24h                    # AEAT PIN24H
-com.arlosoft.macrodroid   # necesaria para la macro 'Proteger avisos' (ver GUIA_MACRODROID.md)
-moe.shizuku.privileged.api   # necesaria para la macro 'Proteger avisos' (ver GUIA_MACRODROID.md)
+com.arlosoft.macrodroid   # necesaria para la macro 'Proteger avisos' (ver docs/GUIA_MACRODROID.md)
+moe.shizuku.privileged.api   # necesaria para la macro 'Proteger avisos' (ver docs/GUIA_MACRODROID.md)
