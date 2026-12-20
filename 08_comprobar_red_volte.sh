@@ -1,6 +1,6 @@
 #!/bin/bash
 # =====================================================================
-#  09 — COMPROBAR VoLTE (llamadas 4G) Y BANDA (solo LEE)
+#  08 — COMPROBAR VoLTE (llamadas 4G) Y BANDA (solo LEE)
 #  Ejecútalo MIENTRAS tienes una llamada normal en curso.
 #  VoLTE OK = voz por LTE y la llamada marcada como HD.
 # =====================================================================

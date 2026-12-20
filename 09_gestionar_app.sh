@@ -1,6 +1,6 @@
 #!/bin/bash
 # =====================================================================
-#  07 — GESTIONAR UNA APP CONCRETA
+#  09 — GESTIONAR UNA APP CONCRETA
 #   buscar   <texto>    → encuentra el nombre de paquete (ej: buscar insta)
 #   silenciar <paquete> → bloquea sus notificaciones
 #   permitir  <paquete> → vuelve a permitir sus notificaciones

@@ -84,8 +84,9 @@ dormir(){
 }
 boton_play(){
   [ -n "$BOTON_PLAY" ] || return 0
-  case "$(settings get secure media_button_receiver)" in "$BOTON_PLAY"*) ;;
-    *) settings put secure media_button_receiver "$BOTON_PLAY,0,1"; log "botón play devuelto a ${BOTON_PLAY%%/*}";; esac
+  A=$(settings get secure media_button_receiver)
+  case "$A" in "$BOTON_PLAY"*) ;;
+    *) settings put secure media_button_receiver "$BOTON_PLAY,0,1"; log "botón play devuelto a ${BOTON_PLAY%%/*} (lo tenía ${A%%/*})";; esac
 }
 proteger(){
   M=$(settings get system MILLET_NO_RESTRICT_APP); [ "$M" = null ] && M=""

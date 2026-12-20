@@ -1,6 +1,6 @@
 #!/bin/bash
 # =====================================================================
-#  08 — SINCRONIZAR GOOGLE CALENDAR CON EL CALENDARIO DE XIAOMI
+#  06 — SINCRONIZAR GOOGLE CALENDAR CON EL CALENDARIO DE XIAOMI
 #  (y con la tarjeta "Próximos eventos" de la pantalla trasera)
 #
 #  La app Google Calendar ya trae el sincronizador; en la ROM china suele

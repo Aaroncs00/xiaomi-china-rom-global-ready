@@ -1,6 +1,6 @@
 #!/bin/bash
 # =====================================================================
-#  03 — COMPROBAR SI EL CONGELADOR SIGUE BLOQUEANDO NOTIFICACIONES (solo LEE)
+#  07 — COMPROBAR SI EL CONGELADOR SIGUE BLOQUEANDO NOTIFICACIONES (solo LEE)
 #  Cómo usarlo:
 #   1. Ejecútalo y elige "limpiar registro".
 #   2. Bloquea el móvil, espera 2 min y pide que te escriban por WhatsApp.

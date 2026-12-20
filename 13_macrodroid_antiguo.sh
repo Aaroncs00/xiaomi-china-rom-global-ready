@@ -1,6 +1,6 @@
 #!/bin/bash
 # =====================================================================
-#  11 — PROTECCIÓN AUTOMÁTICA DE AVISOS (MacroDroid + Shizuku) [6-dic-2026]
+#  13 — PROTECCIÓN AUTOMÁTICA DE AVISOS (MacroDroid + Shizuku) [6-dic-2026]
 #  ⚠️ ANTIGUO: sustituido por el GUARDIAN (opción 17, guardian/GUIA_GUARDIAN.md),
 #  porque MacroDroid gratis deja de ejecutar macros al acabarse sus días gratis.
 #  PROBLEMA: el congelador de HyperOS China congela "Servicios de Google

@@ -15,7 +15,7 @@ La clave es **no romper** lo que ya funciona.
 
 ## Si solo te deja elegir la wallet china
 En algunas ROM chinas, Ajustes → NFC → **Pago sin contacto** solo muestra la wallet de Xiaomi.
-Se arregla fijando Google Wallet por ADB, con el script **`13_wallet_nfc.sh`** (opción 15 del menú) o a mano:
+Se arregla fijando Google Wallet por ADB, con el script **`15_wallet_nfc.sh`** (opción 15 del menú) o a mano:
 ```bash
 adb shell settings put secure nfc_payment_default_component com.google.android.gms/com.google.android.gms.tapandpay.hce.service.TpHceService
 ```

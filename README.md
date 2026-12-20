@@ -1,5 +1,7 @@
 # Xiaomi China ROM → Global-ready 🇨🇳➡️🇪🇺
 
+![No root](https://img.shields.io/badge/root-not%20needed-success) ![HyperOS](https://img.shields.io/badge/HyperOS-3%E2%80%934%20China-orange) ![Android](https://img.shields.io/badge/Android-15%E2%80%9317-3DDC84) ![Shell](https://img.shields.io/badge/made%20with-bash%20%2B%20adb-informational)  ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
+
 **🌐 Language:** **English** · [Español](README.es.md)
 
 Bought a **China-version** Xiaomi (cheaper, released earlier) and want to use it as your daily phone in Europe?
@@ -29,7 +31,7 @@ It should work on other Xiaomi / Redmi / POCO phones with a China ROM and HyperO
 | Waze "tries to speak" but you hear nothing | The China ROM ships **without a text-to-speech engine** | Installs and configures Google's TTS (script 12) |
 | Chinese apps running in the background | Pre-installed bloatware that can't be uninstalled without root | Blocks their background activity (script 3) and keeps them asleep (guardian `DORMIR`) |
 | The assistant goes back to XiaoAI after every reboot | HyperOS resets it at boot | Gemini on the power button (script 14) + guardian |
-| Only the Chinese wallet can be chosen for NFC payments | ROM default | Google Wallet as default payment app (script 15) — [GUIA_WALLET.md](GUIA_WALLET.md) |
+| Only the Chinese wallet can be chosen for NFC payments | ROM default | Google Wallet as default payment app (script 15) — [GUIA_WALLET.md](docs/GUIA_WALLET.md) |
 | Double-press of the power button opens Mi Pay | Settings only offers Mi Pay / Alipay / WeChat | Hidden value `launch_QAW_wallet` → **opens Google Wallet** (option 18 + guardian) |
 | Home-screen clock shows **China time** next to yours | "Dual clock" with Shanghai as home city | Local time only (option 18) |
 | Double-press volume-down **takes a photo** | Camera shortcut enabled by default | Turned off (option 18) |
@@ -52,6 +54,8 @@ bash 00_MENU.sh
 ```
 *(Scripts, menus and detailed guides are in Spanish; this README summarises them.)*
 
+Changes: [CHANGELOG.md](CHANGELOG.md)
+
 ## 🧩 Recommended order
 
 | Step | Menu option | Time |
@@ -61,18 +65,18 @@ bash 00_MENU.sh
 | 3. Voice for Waze · Gemini · Google Wallet | **12**, **14**, **15** | 3 min |
 | 4. **Guardian** (keeps everything after reboots) | **17** + [guardian guide](guardian/GUIA_GUARDIAN.md) | 15 min |
 | 5. Extra tweaks (dual clock, volume photo, Wallet double-press, browser…) | **18** | 2 min |
-| 6. Manual steps on the phone ("No restrictions", lock in recents, open each app once) | [checklist](CHECKLIST_MOVIL_NUEVO.md) §C | 10 min |
+| 6. Manual steps on the phone ("No restrictions", lock in recents, open each app once) | [checklist](docs/CHECKLIST_MOVIL_NUEVO.md) §C | 10 min |
 | 7. Tests: locked-screen WhatsApp, VoLTE, reboot twice | **7**, **8** | 10 min |
 
 ## 📚 Documentation
 
 | Document | When to read it |
 |---|---|
-| **[CHECKLIST_MOVIL_NUEVO.md](CHECKLIST_MOVIL_NUEVO.md)** | ⭐ Setting up a new phone: everything in order, plus a table of known causes |
-| [GUIA_PASO_A_PASO.md](GUIA_PASO_A_PASO.md) | The same, with every manual step on the phone explained |
+| **[CHECKLIST_MOVIL_NUEVO.md](docs/CHECKLIST_MOVIL_NUEVO.md)** | ⭐ Setting up a new phone: everything in order, plus a table of known causes |
+| [GUIA_PASO_A_PASO.md](docs/GUIA_PASO_A_PASO.md) | The same, with every manual step on the phone explained |
 | [guardian/GUIA_GUARDIAN.md](guardian/GUIA_GUARDIAN.md) | Installing and configuring the guardian (Termux + Termux:Boot + Shizuku) |
-| [GUIA_WALLET.md](GUIA_WALLET.md) | Google Wallet / NFC payments: requirements, fix and what not to touch |
-| [GUIA_MACRODROID.md](GUIA_MACRODROID.md) | *Legacy:* the old MacroDroid method, replaced by the guardian |
+| [GUIA_WALLET.md](docs/GUIA_WALLET.md) | Google Wallet / NFC payments: requirements, fix and what not to touch |
+| [GUIA_MACRODROID.md](docs/GUIA_MACRODROID.md) | *Legacy:* the old MacroDroid method, replaced by the guardian |
 
 ### Customise the lists (`config/` folder)
 | File | Purpose |
@@ -86,22 +90,25 @@ To find an app's package name: Menu → option 9 → `buscar` (search).
 
 ## 🛠 Scripts
 
+> Each script's number **is** its menu option: option 3 runs `03_…sh`, option 17 runs `17_…sh`.
+
+
 | Script (menu option) | What it does | Changes anything? |
 |---|---|---|
 | `01_diagnostico.sh` (1) | Report: system, battery, network, NFC, calendar, status of the fixes | No |
 | `02_arreglar_notificaciones.sh` (2) | ⭐ **The key one.** Protects priority apps and Google Play Services from the freezer | Yes |
-| `04_limitar_apps_chinas.sh` (3) | Blocks background activity for Chinese bloatware | Yes |
-| `05_optimizar_sistema.sh` (4) | Animations at 0.5x, privacy tweaks | Yes |
-| `06_silenciar_apps.sh` (5) / `07_notificaciones_app.sh` (9) | Mute or allow app notifications | Yes |
-| `08_calendario_google.sh` (6) | Google Calendar visible in Xiaomi Calendar and on the rear screen | Yes |
-| `03_comprobar_notificaciones.sh` (7) | Live test: is the freezer blocking notifications? | No |
-| `09_comprobar_red_volte.sh` (8) | During a call: is VoLTE active? Band 20? | No |
-| `10_voz_navegacion.sh` (12) | Google TTS engine so Waze can speak | Yes |
-| `12_gemini_asistente.sh` (14) | Gemini on the power button and as system assistant | Yes |
-| `13_wallet_nfc.sh` (15) | Google Wallet as default NFC payment app (when only the Chinese wallet is offered) | Yes |
-| `15_guardian.sh` (17) | ⭐ Installs the **guardian** (see below) | Yes |
-| `16_ajustes_extra.sh` (18) | Asks one by one: local-time-only clock, no photo on volume double-press, Google as assistant role, no Chinese lock-screen wallpaper carousel, **power double-press → Google Wallet**, default browser | Yes |
-| `11_proteger_avisos_auto.sh` (13) | *Legacy* MacroDroid method | Yes |
+| `03_limitar_apps_chinas.sh` (3) | Blocks background activity for Chinese bloatware | Yes |
+| `04_optimizar_sistema.sh` (4) | Animations at 0.5x, privacy tweaks | Yes |
+| `05_silenciar_apps.sh` (5) / `09_gestionar_app.sh` (9) | Mute or allow app notifications | Yes |
+| `06_calendario_google.sh` (6) | Google Calendar visible in Xiaomi Calendar and on the rear screen | Yes |
+| `07_comprobar_notificaciones.sh` (7) | Live test: is the freezer blocking notifications? | No |
+| `08_comprobar_red_volte.sh` (8) | During a call: is VoLTE active? Band 20? | No |
+| `12_voz_navegacion.sh` (12) | Google TTS engine so Waze can speak | Yes |
+| `14_gemini_asistente.sh` (14) | Gemini on the power button and as system assistant | Yes |
+| `15_wallet_nfc.sh` (15) | Google Wallet as default NFC payment app (when only the Chinese wallet is offered) | Yes |
+| `17_guardian.sh` (17) | ⭐ Installs the **guardian** (see below) | Yes |
+| `18_ajustes_extra.sh` (18) | Asks one by one: local-time-only clock, no photo on volume double-press, Google as assistant role, no Chinese lock-screen wallpaper carousel, **power double-press → Google Wallet**, default browser | Yes |
+| `13_macrodroid_antiguo.sh` (13) | *Legacy* MacroDroid method | Yes |
 | `99_revertir.sh` (99) | Undoes everything the kit changed on THAT phone | Yes |
 
 ## 🛡 The guardian

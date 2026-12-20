@@ -1,6 +1,6 @@
 #!/bin/bash
 # =====================================================================
-#  13 — GOOGLE WALLET COMO APP DE PAGO NFC POR DEFECTO
+#  15 — GOOGLE WALLET COMO APP DE PAGO NFC POR DEFECTO
 #  PROBLEMA: en algunas ROM chinas, Ajustes > NFC > Pago sin contacto
 #  solo ofrece la wallet de Xiaomi (Mi Wallet / tsmclient) y no deja
 #  elegir Google Wallet.

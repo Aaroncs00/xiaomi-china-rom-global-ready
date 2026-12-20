@@ -5,7 +5,7 @@ Guardian hace lo mismo que las macros "Proteger avisos" y "Gemini al arrancar", 
 
 **Índice:** [Qué hace](#qué-hace) · [Piezas](#piezas-todas-gratis) · [Instalación](#instalación-paso-a-paso) · [Comandos](#comandos-útiles) · [Problemas](#problemas-encontrados-y-solución--móvil-de-pruebas-9-dic-2026) · [Wallet con doble pulsación](#doble-pulsación-del-botón-de-encendido--google-wallet) · [Modo dormida](#modo-dormida-para-apps-chinas-dormir) · [Asistente](#asistente)
 
-> Instalación rápida: menú **opción 17** (`15_guardian.sh`) copia el guardian al móvil, extrae `rish` y deja el instalador de Termux en `Descargas/guardian/`. Luego solo hay que seguir los pasos 2–7.
+> Instalación rápida: menú **opción 17** (`17_guardian.sh`) copia el guardian al móvil, extrae `rish` y deja el instalador de Termux en `Descargas/guardian/`. Luego solo hay que seguir los pasos 2–7.
 
 ## Qué hace
 - **Al arrancar** (tras 30 s): pone Gemini al mantener pulsado el botón de encendido.
@@ -38,7 +38,7 @@ Guardian hace lo mismo que las macros "Proteger avisos" y "Gemini al arrancar", 
 2. **Instalar F-Droid:** desde https://f-droid.org/F-Droid.apk (descarga → abrir → permitir instalar).
 3. **En F-Droid, instalar Termux y Termux:Boot.**
    - Abre **Termux:Boot una vez** desde su icono, para que Android le deje ejecutarse al arrancar.
-4. **Exportar rish:** el script `15_guardian.sh` del kit lo extrae solo a `Download/rish`. A mano: abre Shizuku → "Usar Shizuku en apps de terminal" → Exportar archivos → elige una carpeta, por ejemplo `Download/rish`.
+4. **Exportar rish:** el script `17_guardian.sh` del kit lo extrae solo a `Download/rish`. A mano: abre Shizuku → "Usar Shizuku en apps de terminal" → Exportar archivos → elige una carpeta, por ejemplo `Download/rish`.
 5. **En Termux** (copiar y pegar):
    ```bash
    termux-setup-storage                         # aceptar permiso de almacenamiento

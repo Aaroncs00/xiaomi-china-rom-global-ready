@@ -1,9 +1,9 @@
 #!/bin/bash
 # =====================================================================
-#  06 — SILENCIAR APPS (bloquear sus notificaciones por completo)
+#  05 — SILENCIAR APPS (bloquear sus notificaciones por completo)
 #  Usa config/apps_silenciar.txt (por defecto vacío: edítalo antes).
 #  Además impide que la app vuelva a pedir el permiso.
-#  Para una app suelta usa 07_notificaciones_app.sh. Reversible con 99_revertir.sh
+#  Para una app suelta usa 09_gestionar_app.sh. Reversible con 99_revertir.sh
 # =====================================================================
 cd "$(dirname "$0")"; source lib/comun.sh; conectar; guardar_estado_original
 APPS=$(solo_instaladas "$(leer_lista config/apps_silenciar.txt)")

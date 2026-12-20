@@ -1,6 +1,6 @@
 #!/bin/bash
 # =====================================================================
-#  15 — GUARDIAN (sustituto gratuito de MacroDroid)  [9-dic-2026]
+#  17 — GUARDIAN (sustituto gratuito de MacroDroid)  [9-dic-2026]
 #  Copia guardian.sh/.conf al móvil y lo arranca, extrae rish de Shizuku
 #  y deja en Descargas el instalador para Termux. Ver guardian/GUIA_GUARDIAN.md
 #  Requisitos en el móvil: Shizuku (Play Store) y, para el arranque

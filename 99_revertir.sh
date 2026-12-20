@@ -27,7 +27,7 @@ if [ -f "$O" ]; then
   adb shell '[ -f /data/local/tmp/millet_original.txt ] && settings put system MILLET_NO_RESTRICT_APP "$(cat /data/local/tmp/millet_original.txt)"'
   echo "  · Ajustes del sistema restaurados al estado original"
 fi
-# Ajustes sueltos (scripts 12, 13 y 16): se restauran en orden inverso con su valor original
+# Ajustes sueltos (scripts 14, 15 y 18): se restauran en orden inverso con su valor original
 grep -E '\|(AJUSTE|ASISTENTE_ORIGINAL|NFC_PAGO_ORIGINAL|ROL)\|' "$LOG" | awk '{a[NR]=$0} END{for(i=NR;i>0;i--)print a[i]}' | while IFS='|' read -r _ tipo a b c; do
   case $tipo in
     AJUSTE)            [ "$c" = null ] && adb shell -n settings delete "$a" "$b" >/dev/null || adb shell -n settings put "$a" "$b" "'$c'";;

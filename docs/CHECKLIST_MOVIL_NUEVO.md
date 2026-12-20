@@ -1,7 +1,7 @@
 # Checklist: configurar un Xiaomi nuevo (ROM china)
 
 Lo imprescindible, en orden. Aprendido configurando dos Xiaomi chinos (18 Pro Max y 18 Pro, dic 2026).
-Detalle de cada paso a mano: [GUIA_PASO_A_PASO.md](GUIA_PASO_A_PASO.md) · Resumen del kit: [README](README.es.md)
+Detalle de cada paso a mano: [GUIA_PASO_A_PASO.md](GUIA_PASO_A_PASO.md) · Resumen del kit: [README](../README.es.md)
 
 ## A. Antes de empezar (en el móvil)
 - [ ] Cuenta de Google iniciada y Play Store funcionando.
@@ -18,7 +18,7 @@ Detalle de cada paso a mano: [GUIA_PASO_A_PASO.md](GUIA_PASO_A_PASO.md) · Resum
 - [ ] **3** Limitar apps chinas · **4** Optimizar · **5** Silenciar apps · **6** Google Calendar.
 - [ ] **12** Voz de navegación (Waze habla).
 - [ ] **14** Gemini como asistente · **15** Google Wallet como app de pago NFC.
-- [ ] **17** Guardian → sigue [guardian/GUIA_GUARDIAN.md](guardian/GUIA_GUARDIAN.md) (Termux + Termux:Boot + Shizuku).
+- [ ] **17** Guardian → sigue [guardian/GUIA_GUARDIAN.md](../guardian/GUIA_GUARDIAN.md) (Termux + Termux:Boot + Shizuku).
   - En `guardian.conf`: `WALLET_DOBLE=1` si quieres Wallet con doble pulsación, y `DORMIR="..."` con las apps chinas a dormir.
 - [ ] **18** Ajustes extra: reloj doble con hora de China, foto con doble pulsación de volumen, asistente, fondo de bloqueo, Wallet con doble pulsación y navegador.
 

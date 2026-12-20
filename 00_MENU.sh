@@ -37,13 +37,13 @@ while true; do
    0) Salir
 M
   read -rp " Opción: " o; echo
+  # El número de cada opción es el del script: 3 → 03_*.sh, 17 → 17_*.sh
   case $o in
-    1) bash 01_diagnostico.sh;; 2) bash 02_arreglar_notificaciones.sh;; 3) bash 04_limitar_apps_chinas.sh;;
-    4) bash 05_optimizar_sistema.sh;; 5) bash 06_silenciar_apps.sh;; 6) bash 08_calendario_google.sh;;
-    7) bash 03_comprobar_notificaciones.sh;; 8) bash 09_comprobar_red_volte.sh;; 9) bash 07_notificaciones_app.sh;;
-    10) for s in 01_diagnostico 02_arreglar_notificaciones 04_limitar_apps_chinas 05_optimizar_sistema 06_silenciar_apps 08_calendario_google; do echo; echo "════ $s ════"; bash $s.sh < /dev/tty; done;;
-    12) bash 10_voz_navegacion.sh;; 13) bash 11_proteger_avisos_auto.sh;; 14) bash 12_gemini_asistente.sh;; 15) bash 13_wallet_nfc.sh;; 17) bash 15_guardian.sh;; 18) bash 16_ajustes_extra.sh;;
-    99) bash 99_revertir.sh;; 0) exit 0;; *) echo "Opción no válida";;
+    0) exit 0;;
+    10) for n in 01 02 03 04 05 06; do s=$(ls ${n}_*.sh); echo; echo "════ $s ════"; bash "$s" < /dev/tty; done;;
+    *[!0-9]*|"") echo "Opción no válida";;
+    *) s=$(ls "$(printf %02d "$((10#$o))")"_*.sh 2>/dev/null | head -1)
+       [ -n "$s" ] && bash "$s" || echo "Opción no válida";;
   esac
   echo; read -rp "Pulsa Enter para volver al menú..." _
 done

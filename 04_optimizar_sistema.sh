@@ -1,6 +1,6 @@
 #!/bin/bash
 # =====================================================================
-#  05 — OPTIMIZACIÓN GENERAL
+#  04 — OPTIMIZACIÓN GENERAL
 #   • Animaciones a 0,5x (el móvil se siente el doble de rápido).
 #   • Quita al servicio chino 'barrage' (notificaciones flotantes) el acceso
 #     a leer todas tus notificaciones.

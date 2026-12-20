@@ -1,6 +1,6 @@
 #!/bin/bash
 # =====================================================================
-#  04 — LIMITAR APPS CHINAS (telemetría, anuncios, XiaoAI, navegador...)
+#  03 — LIMITAR APPS CHINAS (telemetría, anuncios, XiaoAI, navegador...)
 #  HyperOS 4 China NO deja desinstalarlas ni desactivarlas sin root.
 #  Lo que sí se puede: prohibirles ejecutarse en segundo plano y cerrarlas.
 #  Lista editable: config/bloatware_cn.txt  — Reversible con 99_revertir.sh

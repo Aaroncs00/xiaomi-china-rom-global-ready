@@ -1,6 +1,6 @@
 #!/bin/bash
 # =====================================================================
-#  16 — AJUSTES EXTRA DE LA ROM CHINA (los que se notan en el día a día)
+#  18 — AJUSTES EXTRA DE LA ROM CHINA (los que se notan en el día a día)
 #  Cada ajuste se pregunta por separado (s/N) y se guarda el valor
 #  original para poder revertirlo con 99_revertir.sh.
 #   1. Reloj doble con la hora de China en la pantalla de inicio → solo hora local.

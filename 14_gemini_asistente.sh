@@ -1,6 +1,6 @@
 #!/bin/bash
 # =====================================================================
-#  12 — GEMINI COMO ASISTENTE (mantener pulsado el botón de encendido)
+#  14 — GEMINI COMO ASISTENTE (mantener pulsado el botón de encendido)
 #  PROBLEMA: en la ROM china, HyperOS vuelve a poner XiaoAI como asistente
 #  en CADA arranque (voice_interaction_service y power_button_long_press).
 #  SOLUCIÓN: 1) este script lo aplica ya (ajustes + rol de asistente);

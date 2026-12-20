@@ -1,6 +1,6 @@
 #!/bin/bash
 # =====================================================================
-#  10 — VOZ DE NAVEGACIÓN (Waze, etc.)  [añadido 6-dic-2026]
+#  12 — VOZ DE NAVEGACIÓN (Waze, etc.)  [añadido 6-dic-2026]
 #  PROBLEMA: la ROM china NO trae motor de texto a voz. Waze (voces con
 #  "nombres de calles") intenta hablar, baja la música y no dice nada.
 #  Google Maps sí habla porque lleva su voz integrada.

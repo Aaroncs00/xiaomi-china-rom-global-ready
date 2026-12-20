@@ -12,7 +12,7 @@ Marca cada casilla según avances. 🖥️ = lo hace el kit desde el Mac · 📱
 - [ ] 🖥️ `bash 00_MENU.sh` → opción **10 (TODO DE GOLPE)**. Responde a lo que pregunte.
 - [ ] 🖥️ Lee el final de la opción 2: lista de apps **"detenidas"**.
 - [ ] 🖥️ Opciones **12** (voz para Waze), **14** (Gemini) y **15** (Google Wallet).
-- [ ] 🖥️ Opción **17**: Guardian → sigue [guardian/GUIA_GUARDIAN.md](guardian/GUIA_GUARDIAN.md) para que todo se mantenga tras reiniciar.
+- [ ] 🖥️ Opción **17**: Guardian → sigue [guardian/GUIA_GUARDIAN.md](../guardian/GUIA_GUARDIAN.md) para que todo se mantenga tras reiniciar.
 - [ ] 🖥️ Opción **18**: ajustes extra (reloj doble, foto con volumen, Wallet con doble pulsación, navegador…).
 
 ## Fase 2 — Ajustes a mano (no se pueden por ADB)
