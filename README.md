@@ -12,7 +12,7 @@ This kit fixes all of that **without root and without unlocking the bootloader**
 > ⚠️ **What this is NOT:** it does not replace the China ROM with the EU/Global ROM. That requires unlocking the bootloader, which breaks Google Wallet and many banking apps.
 > Instead, it makes **the China ROM behave like a Global ROM** where it matters day to day.
 
-✅ No root · ✅ Google Wallet & banking apps keep working · ✅ Fully reversible (`99_revertir.sh`) · ✅ Saves each phone's original state before changing anything · ✅ Free and open source (no paid apps)
+✅ No root · ✅ Google Wallet & banking apps keep working · ✅ Fully reversible (option 99) · ✅ Saves each phone's original state before changing anything · ✅ Free and open source (no paid apps)
 
 **✅ Tested on: XIAOMI 18 PRO MAX — CHINESE VERSION** (codename madrid), HyperOS OS4.0.31.0.XEOCNXM, Android 17, Spanish carrier (VoLTE and band 20 OK).
 Also tested on the **Xiaomi 18 Pro — Chinese version** (codename hongkong, HyperOS OS4.0.33.0.XFRCNXM).
@@ -26,17 +26,17 @@ It should work on other Xiaomi / Redmi / POCO phones with a China ROM and HyperO
 
 | Problem on the China ROM | Why it happens | How the kit fixes it |
 |---|---|---|
-| WhatsApp messages / calls don't arrive while locked | Xiaomi's process "freezer" (*Greezer*) freezes apps and rejects their push messages | Autostart, background permissions, "Lock app" and the protected-apps list (script 2) |
+| WhatsApp messages / calls don't arrive while locked | Xiaomi's process "freezer" (*Greezer*) freezes apps and rejects their push messages | Autostart, background permissions, "Lock app" and the protected-apps list (option 4) |
 | Notifications fail **"sometimes"**, even with all of the above | The freezer also puts **Google Play Services** to sleep, and that is what delivers ALL push notifications (FCM) | Adds it to the hidden list the freezer actually respects (`MILLET_NO_RESTRICT_APP`); the **guardian** keeps it there |
-| Waze "tries to speak" but you hear nothing | The China ROM ships **without a text-to-speech engine** | Installs and configures Google's TTS (script 12) |
-| Chinese apps running in the background | Pre-installed bloatware that can't be uninstalled without root | Blocks their background activity (script 3) and keeps them asleep (guardian `DORMIR`) |
-| The assistant goes back to XiaoAI after every reboot | HyperOS resets it at boot | Gemini on the power button (script 14) + guardian |
-| Only the Chinese wallet can be chosen for NFC payments | ROM default | Google Wallet as default payment app (script 15) — [GUIA_WALLET.md](docs/GUIA_WALLET.md) |
-| Double-press of the power button opens Mi Pay | Settings only offers Mi Pay / Alipay / WeChat | Hidden value `launch_QAW_wallet` → **opens Google Wallet** (option 18 + guardian) |
-| Home-screen clock shows **China time** next to yours | "Dual clock" with Shanghai as home city | Local time only (option 18) |
-| Double-press volume-down **takes a photo** | Camera shortcut enabled by default | Turned off (option 18) |
-| "Hey Meta, call X" (smart glasses) calls on WhatsApp but **nobody hears you** until you open WhatsApp | Android blocks WhatsApp from opening its call screen in the background, so it also blocks its microphone | Exemption for WhatsApp (and Meta AI) to open in the background (option 19) — works with the phone locked |
-| Google Calendar isn't shown in Xiaomi Calendar or on the rear screen | Calendars hidden by default | Makes them visible (script 6) |
+| Waze "tries to speak" but you hear nothing | The China ROM ships **without a text-to-speech engine** | Installs and configures Google's TTS (option 10) |
+| Chinese apps running in the background | Pre-installed bloatware that can't be uninstalled without root | Blocks their background activity (option 5) and keeps them asleep (guardian `DORMIR`) |
+| The assistant goes back to XiaoAI after every reboot | HyperOS resets it at boot | Gemini on the power button (option 8) + guardian |
+| Only the Chinese wallet can be chosen for NFC payments | ROM default | Google Wallet as default payment app (option 9) — [GUIA_WALLET.md](docs/GUIA_WALLET.md) |
+| Double-press of the power button opens Mi Pay | Settings only offers Mi Pay / Alipay / WeChat | Hidden value `launch_QAW_wallet` → **opens Google Wallet** (option 9 + guardian) |
+| Home-screen clock shows **China time** next to yours | "Dual clock" with Shanghai as home city | Local time only (option 11) |
+| Double-press volume-down **takes a photo** | Camera shortcut enabled by default | Turned off (option 11) |
+| "Hey Meta, call X" (smart glasses) calls on WhatsApp but **nobody hears you** until you open WhatsApp | Android blocks WhatsApp from opening its call screen in the background, so it also blocks its microphone | Exemption for WhatsApp (and Meta AI) to open in the background (option 8) — works with the phone locked |
+| Google Calendar isn't shown in Xiaomi Calendar or on the rear screen | Calendars hidden by default | Makes them visible (option 10) |
 
 ## 🚀 Quick start
 
@@ -62,12 +62,11 @@ Changes: [CHANGELOG.md](CHANGELOG.md)
 | Step | Menu option | Time |
 |---|---|---|
 | 1. Edit `config/apps_prioritarias.txt` (your WhatsApp, banks…) | — | 2 min |
-| 2. Diagnostics → fix notifications → limit Chinese apps → optimise → mute apps → calendar | **10** (all at once) or 1 → 2 → 3 → 4 → 5 → 6 | 5 min |
-| 3. Voice for Waze · Gemini · Google Wallet | **12**, **14**, **15** | 3 min |
-| 4. **Guardian** (keeps everything after reboots) | **17** + [guardian guide](guardian/GUIA_GUARDIAN.md) | 15 min |
-| 5. Extra tweaks (dual clock, volume photo, Wallet double-press, browser…) | **18** | 2 min |
-| 6. Manual steps on the phone ("No restrictions", lock in recents, open each app once) | [checklist](docs/CHECKLIST_MOVIL_NUEVO.md) §C | 10 min |
-| 7. Tests: locked-screen WhatsApp, VoLTE, reboot twice | **7**, **8** | 10 min |
+| 2. Diagnostics → notifications → Chinese apps → optimise | **0** (all at once) or 1 → 4 → 5 → 6 | 5 min |
+| 3. **Guardian** (keeps everything after reboots) | **7** + [guardian guide](guardian/GUIA_GUARDIAN.md) | 15 min |
+| 4. Voice assistants · Google Wallet · Calendar and Waze voice · HyperOS tweaks | **8**, **9**, **10**, **11** (each item is asked) | 5 min |
+| 5. Manual steps on the phone ("No restrictions", lock in recents, open each app once) | [checklist](docs/CHECKLIST_MOVIL_NUEVO.md) §C | 10 min |
+| 6. Tests: locked-screen WhatsApp, VoLTE, reboot twice | **2**, **3** | 10 min |
 
 ## 📚 Documentation
 
@@ -87,31 +86,49 @@ Changes: [CHANGELOG.md](CHANGELOG.md)
 | `bloatware_cn.txt` | Chinese apps that are denied background activity |
 
 One package name per line; `#` starts a comment. Apps that aren't installed are skipped.
-To find an app's package name: Menu → option 9 → `buscar` (search).
+To find an app's package name: Menu → option 12 → “Buscar app” (search).
 
 ## 🛠 Scripts
 
-> Each script's number **is** its menu option: option 3 runs `03_…sh`, option 17 runs `17_…sh`.
+The menu has four groups and **builds itself**: each script declares a `# MENU:` line, and its file number is its option (4 runs `04_…sh`). All scripts share one format: numbered steps, the current value before anything changes, one (y/N) question per change, and a final summary of what is left to do by hand. The interface is in Spanish.
 
+```
+  🔍 REVISAR                          (check)
+    1  Diagnóstico completo ...................... solo lee
+    2  Prueba de notificaciones .................. con el móvil bloqueado
+    3  Prueba de VoLTE y banda ................... durante una llamada
+  ⚙️  PUESTA A PUNTO                   (setup, in order · 0 = all)
+    4  Notificaciones y llamadas ................. ⭐ lo más importante
+    5  Limitar apps chinas ....................... telemetría, anuncios, XiaoAI
+    6  Optimizar sistema ......................... animaciones, privacidad
+    7  Guardian: mantener tras reiniciar ......... ⭐ Termux + Shizuku
+  🟢 GOOGLE Y DÍA A DÍA               (Google & everyday)
+    8  Asistentes de voz ......................... Gemini · Meta con WhatsApp
+    9  Google Wallet ............................. pago NFC · doble pulsación
+   10  Calendar y voz de navegación .............. Xiaomi · Waze
+   11  Ajustes de HyperOS ........................ reloj, cámara, fondo, navegador
+  🧰 HERRAMIENTAS                     (tools)
+   12  Gestionar apps ............................ buscar · silenciar · proteger
+   99  Deshacer todos los cambios ................ en este móvil
+```
 
-| Script (menu option) | What it does | Changes anything? |
+| Option · script | What it does | Changes anything? |
 |---|---|---|
-| `01_diagnostico.sh` (1) | Report: system, battery, network, NFC, calendar, status of the fixes | No |
-| `02_arreglar_notificaciones.sh` (2) | ⭐ **The key one.** Protects priority apps and Google Play Services from the freezer | Yes |
-| `03_limitar_apps_chinas.sh` (3) | Blocks background activity for Chinese bloatware | Yes |
-| `04_optimizar_sistema.sh` (4) | Animations at 0.5x, privacy tweaks | Yes |
-| `05_silenciar_apps.sh` (5) / `09_gestionar_app.sh` (9) | Mute or allow app notifications | Yes |
-| `06_calendario_google.sh` (6) | Google Calendar visible in Xiaomi Calendar and on the rear screen | Yes |
-| `07_comprobar_notificaciones.sh` (7) | Live test: is the freezer blocking notifications? | No |
-| `08_comprobar_red_volte.sh` (8) | During a call: is VoLTE active? Band 20? | No |
-| `12_voz_navegacion.sh` (12) | Google TTS engine so Waze can speak | Yes |
-| `14_gemini_asistente.sh` (14) | Gemini on the power button and as system assistant | Yes |
-| `15_wallet_nfc.sh` (15) | Google Wallet as default NFC payment app (when only the Chinese wallet is offered) | Yes |
-| `17_guardian.sh` (17) | ⭐ Installs the **guardian** (see below) | Yes |
-| `18_ajustes_extra.sh` (18) | Asks one by one: local-time-only clock, no photo on volume double-press, Google as assistant role, no Chinese lock-screen wallpaper carousel, **power double-press → Google Wallet**, default browser | Yes |
-| `19_asistente_voz_meta.sh` (19) | **Meta voice assistant compatible with WhatsApp**: "Hey Meta, call X" on WhatsApp works with the phone locked (smart glasses) | Yes |
-| `13_macrodroid_antiguo.sh` (13) | *Legacy* MacroDroid method | Yes |
-| `99_revertir.sh` (99) | Undoes everything the kit changed on THAT phone | Yes |
+| **1** · `01_diagnostico.sh` | Report: system, battery, network, NFC, calendar, status of the fixes | No |
+| **2** · `02_probar_notificaciones.sh` | Live test in a single run: is the freezer blocking notifications? | No |
+| **3** · `03_probar_volte.sh` | During a call: is VoLTE active? Band 20? | No |
+| **4** · `04_notificaciones_llamadas.sh` | ⭐ **The key one.** Protects priority apps and Google Play Services from the freezer | Yes |
+| **5** · `05_apps_chinas.sh` | Blocks background activity for Chinese bloatware | Yes |
+| **6** · `06_optimizar_sistema.sh` | Animations at 0.5x, privacy tweaks | Yes |
+| **7** · `07_guardian.sh` | ⭐ Installs the **guardian** (see below) | Yes |
+| **8** · `08_asistentes_voz.sh` | **Gemini** on the power button · **Meta AI compatible with WhatsApp**: "Hey Meta, call X" works with the phone locked (smart glasses) | Yes |
+| **9** · `09_google_wallet.sh` | Google Wallet as default NFC payment app · **power double-press → Google Wallet** | Yes |
+| **10** · `10_calendar_y_voz.sh` | Google Calendar in Xiaomi Calendar and on the rear screen · Google TTS so Waze can speak | Yes |
+| **11** · `11_ajustes_hyperos.sh` | Local-time-only clock, no photo on volume double-press, no Chinese wallpaper carousel, default browser | Yes |
+| **12** · `12_gestionar_apps.sh` | Find an app's package, mute it, allow it, protect it from the freezer, or mute everything in `config/apps_silenciar.txt` | Yes |
+| **99** · `99_revertir.sh` | Undoes everything the kit changed on THAT phone | Yes |
+
+Your own scripts? Create `13_whatever.sh` with a `# MENU: MINE | Text | note` line and it shows up under “🔒 Mis scripts”. The legacy MacroDroid method lives in `extra/macrodroid_antiguo.sh`.
 
 ## 🛡 The guardian
 
@@ -132,11 +149,11 @@ Configuration: [`guardian/guardian.conf`](guardian/guardian.conf) · Guide: [gua
 | "No authorised phone" | Unlock the phone and accept the debugging prompt. Try another cable. |
 | `SecurityException` when changing settings | Turn on **"USB debugging (Security settings)"**. |
 | `INSTALL_FAILED_USER_RESTRICTED` | HyperOS asks you to confirm every USB install on screen: tap **"Install"**. |
-| WhatsApp still doesn't notify | Settings → Apps → WhatsApp → Battery saver → **No restrictions**, lock it in recents, open it once, then run option 7. |
+| WhatsApp still doesn't notify | Settings → Apps → WhatsApp → Battery saver → **No restrictions**, lock it in recents, open it once, then run option 2. |
 | Notifications fail only sometimes | Check the guardian: `adb shell sh /data/local/tmp/guardian.sh status` → must say **ACTIVO**. |
-| Gemini can't be set as assistant | Open the **Google app** once, then run option 14 again. |
-| Waze is silent over Bluetooth | Option 12, and in Waze → Voice & sound → "Play sound to phone speaker" **off**. |
-| Voice-started WhatsApp calls have no microphone | Option 19. Quick fix mid-call: tap the WhatsApp call notification. |
+| Gemini can't be set as assistant | Open the **Google app** once, then run option 8 again. |
+| Waze is silent over Bluetooth | Option 10, and in Waze → Voice & sound → "Play sound to phone speaker" **off**. |
+| Voice-started WhatsApp calls have no microphone | Option 8. Quick fix mid-call: tap the WhatsApp call notification. |
 | Guardian doesn't start after a reboot | Shizuku only auto-starts on a **trusted Wi-Fi** (wireless debugging). See the [guardian guide](guardian/GUIA_GUARDIAN.md#problemas-encontrados-y-solución--móvil-de-pruebas-9-dic-2026). |
 
 ## 🚧 Known limitations

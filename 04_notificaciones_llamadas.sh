@@ -1,6 +1,6 @@
 #!/bin/bash
 # =====================================================================
-#  02 — ARREGLAR NOTIFICACIONES Y LLAMADAS CON EL MÓVIL BLOQUEADO
+#  04 — NOTIFICACIONES Y LLAMADAS CON EL MÓVIL BLOQUEADO
 #
 #  PROBLEMA: la ROM china tiene un congelador de procesos ("Greezer") que
 #  congela las apps ~10 s después de pasar a segundo plano y RECHAZA los
@@ -15,15 +15,17 @@
 #   5. La añade a la lista blanca del congelador profundo (immobulus).
 #   6. Protege Google Play Services + estas apps en MILLET_NO_RESTRICT_APP (lo que el
 #      congelador respeta de verdad). Sin esto los avisos fallan de forma aleatoria.
-#   6. Avisa de las apps "detenidas" que hay que abrir una vez a mano.
+#   7. Avisa de las apps "detenidas" que hay que abrir una vez a mano.
 #
 #  Es SEGURO repetirlo: no duplica nada. Ejecútalo tras cada actualización de HyperOS.
 #  Se puede deshacer con 99_revertir.sh
 # =====================================================================
-cd "$(dirname "$0")"; source lib/comun.sh; conectar; guardar_estado_original
+# MENU: PUESTA | Notificaciones y llamadas | ⭐ lo más importante
+cd "$(dirname "$0")"; source lib/comun.sh
+titulo 4 "Notificaciones y llamadas" "Que WhatsApp, bancos y llamadas avisen con el móvil bloqueado."; conectar; guardar_estado_original
 APPS=$(solo_instaladas "$(leer_lista config/apps_prioritarias.txt)")
 [ -z "$APPS" ] && { err "Ninguna app de config/apps_prioritarias.txt está instalada."; exit 1; }
-info "Apps prioritarias detectadas: $APPS"
+paso "Proteger del congelador $(echo $APPS | wc -w | tr -d ' ') apps de config/apps_prioritarias.txt"
 en_movil "APPS='$APPS'" << 'PHONE'
 for p in $APPS; do
   cmd appops set $p 10008 allow 2>/dev/null
@@ -31,7 +33,7 @@ for p in $APPS; do
   cmd appops set $p RUN_IN_BACKGROUND allow 2>/dev/null
   case $p in com.whatsapp*|org.telegram*|com.google.android.gm|com.discord) cmd deviceidle whitelist +$p >/dev/null 2>&1;; esac
 done
-echo "  · Inicio automático y segundo plano: OK"
+echo "    · Inicio automático y segundo plano: OK"
 
 # --- locked_apps (fusiona con lo existente) ---
 cur=$(settings get system locked_apps)
@@ -42,7 +44,7 @@ new="$u0"
 for p in $APPS; do echo "$u0" | grep -q "\"$p\"" || { [ -n "$new" ] && new="$new,"; new="$new\"$p\""; }; done
 res=$(echo "$cur" | sed "s|{\"u\":0,\"pkgs\":\[[^]]*\]}|{\"u\":0,\"pkgs\":[$new]}|")
 settings put system locked_apps "$res"
-echo "  · Bloquear apps: $(settings get system locked_apps | grep -o '"u":0,"pkgs":\[[^]]*\]' | tr ',' '\n' | grep -c '\.') apps bloqueadas"
+echo "    · Bloquear apps: $(settings get system locked_apps | grep -o '"u":0,"pkgs":\[[^]]*\]' | tr ',' '\n' | grep -c '\.') apps bloqueadas"
 
 # --- immobulus (lista blanca congelador) ---
 O=$(settings get secure immobulus_mode_switch_restrict)
@@ -51,9 +53,9 @@ if echo "$O" | grep -q '_allowlist_'; then
   if [ -n "$ADD" ]; then
     N=$(echo "$O" | sed "s/_allowlist_/_allowlist_${ADD}/")
     echo "$N" | grep -q '_wakeuplist_' && N=$(echo "$N" | sed "s/_wakeuplist_/_wakeuplist_${ADD}/")
-    settings put secure immobulus_mode_switch_restrict "$N"; echo "  · Lista blanca del congelador: añadidas $(echo $ADD | tr '_' ' ' | wc -w | tr -d ' ') apps"
-  else echo "  · Lista blanca del congelador: ya estaba completa"; fi
-else echo "  · Lista blanca del congelador: no existe en esta versión de HyperOS (se omite)"; fi
+    settings put secure immobulus_mode_switch_restrict "$N"; echo "    · Lista blanca del congelador: añadidas $(echo $ADD | tr '_' ' ' | wc -w | tr -d ' ') apps"
+  else echo "    · Lista blanca del congelador: ya estaba completa"; fi
+else echo "    · Lista blanca del congelador: no existe en esta versión de HyperOS (se omite)"; fi
 
 # --- MILLET_NO_RESTRICT_APP (lista que respeta de verdad el congelador) ---
 # Clave: Google Play Services trae los avisos de TODAS las apps (FCM). Si se congela con
@@ -63,18 +65,11 @@ M=$(settings get system MILLET_NO_RESTRICT_APP); case "$M" in null) M="";; esac
 echo "$M" > /data/local/tmp/millet_original.txt
 NM="$M"; for p in com.google.android.gms $APPS; do echo ", $NM," | grep -q ", $p," || { [ -n "$NM" ] && NM="$NM, "; NM="$NM$p"; }; done
 [ "$NM" != "$M" ] && settings put system MILLET_NO_RESTRICT_APP "$NM"
-echo "  · Lista protegida del congelador: $(settings get system MILLET_NO_RESTRICT_APP | tr ',' '\n' | grep -c '\.') apps (incluye Google Play Services)"
+echo "    · Lista protegida del congelador: $(settings get system MILLET_NO_RESTRICT_APP | tr ',' '\n' | grep -c '\.') apps (incluye Google Play Services)"
 
-echo "  · Apps DETENIDAS (ábrelas una vez a mano para que empiecen a recibir avisos):"
-n=0; for p in $APPS; do dumpsys package $p 2>/dev/null | grep -q 'stopped=true' && { echo "      - $p"; n=1; }; done; [ $n = 0 ] && echo "      (ninguna)"
+echo "    · Apps DETENIDAS (ábrelas una vez a mano para que empiecen a recibir avisos):"
+n=0; for p in $APPS; do dumpsys package $p 2>/dev/null | grep -q 'stopped=true' && { echo "       - $p"; n=1; }; done; [ $n = 0 ] && echo "       (ninguna)"
 PHONE
 for p in $APPS; do registrar "PRIORIDAD|$p"; done
-echo
-ok "Arreglo aplicado."
-cat << 'TXT'
-   Falta hacer A MANO en el móvil (no se puede por ADB):
-   • Ajustes > Apps > [cada app] > Ahorro de batería > "Sin restricciones"
-   • Abrir una vez las apps que salgan como "detenidas"
-   Después: bloquea el móvil 2 min, que te escriban/llamen por WhatsApp,
-   y comprueba con la opción "Comprobar notificaciones" del menú.
-TXT
+a_mano "Ajustes > Apps > [cada app] > Ahorro de batería > «Sin restricciones»" "Abre una vez las apps que salgan como «detenidas»"
+fin "Arreglo aplicado. Compruébalo con la opción 2 (prueba de notificaciones)."

@@ -9,11 +9,11 @@ Marca cada casilla según avances. 🖥️ = lo hace el kit desde el Mac · 📱
 - [ ] 🖥️ Editar `config/apps_prioritarias.txt` y `config/apps_silenciar.txt` para esta persona.
 
 ## Fase 1 — Kit automático
-- [ ] 🖥️ `bash 00_MENU.sh` → opción **10 (TODO DE GOLPE)**. Responde a lo que pregunte.
-- [ ] 🖥️ Lee el final de la opción 2: lista de apps **"detenidas"**.
+- [ ] 🖥️ `bash 00_MENU.sh` → opción **0 (todo de golpe)**. Responde a lo que pregunte.
+- [ ] 🖥️ Lee el final de la opción 4: lista de apps **"detenidas"**.
 - [ ] 🖥️ Opciones **12** (voz para Waze), **14** (Gemini) y **15** (Google Wallet).
-- [ ] 🖥️ Opción **17**: Guardian → sigue [guardian/GUIA_GUARDIAN.md](../guardian/GUIA_GUARDIAN.md) para que todo se mantenga tras reiniciar.
-- [ ] 🖥️ Opción **18**: ajustes extra (reloj doble, foto con volumen, Wallet con doble pulsación, navegador…).
+- [ ] 🖥️ Opción **7**: Guardian → sigue [guardian/GUIA_GUARDIAN.md](../guardian/GUIA_GUARDIAN.md) para que todo se mantenga tras reiniciar.
+- [ ] 🖥️ Opciones **8** a **11**: asistentes de voz, Google Wallet, Calendar y voz de Waze, ajustes de HyperOS (cada punto se pregunta).
 
 ## Fase 2 — Ajustes a mano (no se pueden por ADB)
 - [ ] 📱 **Para cada app prioritaria** (mantén pulsado el icono > ⓘ Info):
@@ -32,16 +32,16 @@ Marca cada casilla según avances. 🖥️ = lo hace el kit desde el Mac · 📱
 - [ ] 📱 Alertas de emergencia (ES-Alert) → activadas.
 
 ## Fase 3 — Pruebas (imprescindibles)
-- [ ] **Notificaciones**: menú opción 7 → "limpiar registro" → bloquear móvil 2 min → que escriban por WhatsApp → opción 7 → "analizar". Debe salir ✅.
+- [ ] **Notificaciones**: menú opción 2 → bloquear móvil 2 min → que escriban por WhatsApp → Enter. Debe salir ✅.
 - [ ] **Llamada de WhatsApp** con el móvil bloqueado → debe sonar.
-- [ ] **VoLTE**: haz una llamada normal y, durante ella, menú opción 8 → debe salir "Llamada HD".
+- [ ] **VoLTE**: haz una llamada normal y, durante ella, menú opción 3 → debe salir "Llamada HD".
 - [ ] **Pago con Google Wallet** en un datáfono (importe pequeño). Doble pulsación del botón de encendido → debe abrir Wallet.
 - [ ] **Reinicio**: tras 1–2 min, `adb shell sh /data/local/tmp/guardian.sh status` → **ACTIVO**.
 - [ ] **Calendario**: eventos de Google visibles en el Calendario de Xiaomi y en la pantalla trasera.
 - [ ] **Pantalla trasera**: con el móvil bocabajo, llega una notificación de WhatsApp.
 
 ## Fase 4 — Después de cada actualización de HyperOS
-- [ ] Menú opción 7 (comprobar). Si hay bloqueos → opción 2.
+- [ ] Menú opción 2 (prueba). Si hay bloqueos → opción 4.
 - [ ] Probar Wallet y app del banco.
 
 ---

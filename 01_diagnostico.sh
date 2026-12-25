@@ -1,13 +1,15 @@
 #!/bin/bash
 # =====================================================================
-#  01 — DIAGNÓSTICO GENERAL (solo LEE, no cambia nada)
+#  01 — DIAGNÓSTICO COMPLETO (solo LEE, no cambia nada)
 #  Genera un informe del móvil: sistema, batería, red/VoLTE, banda 20,
 #  NFC/Wallet, Google, RAM virtual, estado del arreglo de notificaciones.
 #  El informe se guarda en dispositivos/<móvil>/informe_<fecha>.txt
 # =====================================================================
-cd "$(dirname "$0")"; source lib/comun.sh; conectar
+# MENU: REVISAR | Diagnóstico completo | solo lee
+cd "$(dirname "$0")"; source lib/comun.sh
+titulo 1 "Diagnóstico completo" "Informe del móvil. No cambia nada."; conectar
 R="$DEV_DIR/informe_$(date +%Y%m%d_%H%M).txt"
-info "Generando informe..."
+paso "Generando informe"
 en_movil "" > "$R" 2>&1 << 'PHONE'
 s(){ echo; echo "===== $1 ====="; }
 s SISTEMA
@@ -33,5 +35,6 @@ s CALENDARIO
 content query --uri content://com.android.calendar/calendars --projection account_type:calendar_displayName:visible 2>/dev/null
 s APPS_INSTALADAS; pm list packages -3 | sed 's/package://' | sort
 PHONE
-ok "Informe guardado: $R"
-read -rp "¿Mostrarlo ahora? (s/n) " r; [ "$r" = "s" ] && less "$R"
+linea "Guardado en ${R#$KIT_DIR/}"
+pregunta "¿Abrirlo ahora?" && less "$R"
+fin "Diagnóstico terminado."

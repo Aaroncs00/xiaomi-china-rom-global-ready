@@ -1,6 +1,6 @@
 # Guía MacroDroid + Shizuku (Xiaomi ROM china)
 
-> ⚠️ **Guía antigua.** La versión gratuita de MacroDroid deja de ejecutar macros cuando se acaban sus días gratis. Usa el **[Guardian](../guardian/GUIA_GUARDIAN.md)** (opción 17 del menú), que hace lo mismo gratis y sin anuncios. Esta guía se mantiene solo como referencia.
+> ⚠️ **Guía antigua.** La versión gratuita de MacroDroid deja de ejecutar macros cuando se acaban sus días gratis. Usa el **[Guardian](../guardian/GUIA_GUARDIAN.md)** (opción 7 del menú), que hace lo mismo gratis y sin anuncios. Esta guía se mantiene solo como referencia.
 
 
 Hacen falta dos macros. Se crean una sola vez a mano y luego funcionan solas, también después de reiniciar.
@@ -9,7 +9,7 @@ La versión gratuita de MacroDroid permite hasta 5 macros y solo usamos 2. Los a
 ## 0. Requisitos (instalar desde Play Store)
 - **MacroDroid**
 - **Shizuku**: le da a MacroDroid permisos de nivel ADB, necesarios para la macro 2.
-- Con el móvil conectado al Mac, ejecuta `bash 13_macrodroid_antiguo.sh`. Copia el script al móvil y da los permisos.
+- Con el móvil conectado al Mac, ejecuta `bash extra/macrodroid_antiguo.sh`. Copia el script al móvil y da los permisos.
 - **Pon MacroDroid y Shizuku en "Sin restricciones"**: Ajustes → Apps → (la app) → Ahorro de batería. Pulsa primero "Ahorro de batería" y después "Sin restricciones", para que Xiaomi lo guarde de verdad.
   Sin esto, el congelador duerme a MacroDroid (lo hacía el 93 % del tiempo) y las macros no saltan.
 

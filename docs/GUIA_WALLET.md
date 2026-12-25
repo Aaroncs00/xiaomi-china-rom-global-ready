@@ -6,7 +6,7 @@ La clave es **no romper** lo que ya funciona.
 ## Requisitos
 1. **Bootloader bloqueado y sistema verificado.** Es el estado de fábrica.
    Si desbloqueas el bootloader o rooteas, Google Wallet (Play Integrity) y la mayoría de apps de bancos dejan de funcionar.
-   `01_diagnostico.sh` lo comprueba (`verifiedbootstate = green`).
+   La opción 1 (diagnóstico) lo comprueba (`verifiedbootstate = green`).
 2. **NFC activado:** Ajustes → Más conexiones → NFC.
 3. **Google Wallet como app de pago por defecto:** Ajustes → Más conexiones → NFC → **Pago sin contacto** → Google Wallet.
    Por ADB se comprueba con: `adb shell settings get secure nfc_payment_default_component`, que debe devolver `com.google.android.gms/...TpHceService`.
@@ -15,7 +15,7 @@ La clave es **no romper** lo que ya funciona.
 
 ## Si solo te deja elegir la wallet china
 En algunas ROM chinas, Ajustes → NFC → **Pago sin contacto** solo muestra la wallet de Xiaomi.
-Se arregla fijando Google Wallet por ADB, con el script **`15_wallet_nfc.sh`** (opción 15 del menú) o a mano:
+Se arregla fijando Google Wallet por ADB, con el script **`09_google_wallet.sh`** (opción 9 del menú, que también pone Wallet en la doble pulsación del botón) o a mano:
 ```bash
 adb shell settings put secure nfc_payment_default_component com.google.android.gms/com.google.android.gms.tapandpay.hce.service.TpHceService
 ```
@@ -25,7 +25,7 @@ adb shell settings put secure nfc_payment_default_component com.google.android.g
 - Wallet está en `config/apps_prioritarias.txt`, así que el congelador no lo duerme.
 - El kit **no** limita `com.miui.tsmclient` (servicio NFC de Xiaomi) ni los servicios de Google, porque romperían el pago.
   `config/bloatware_cn.txt` lo deja avisado.
-- Si el pago falla tras ejecutar el script 3 ("limitar apps chinas"), ejecuta `99_revertir.sh` para esa parte y avisa.
+- Si el pago falla tras la opción 5 ("limitar apps chinas"), usa la opción 99 para esa parte y avisa.
 
 ## Si no funciona
 | Síntoma | Qué mirar |

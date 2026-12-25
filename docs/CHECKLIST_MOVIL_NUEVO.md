@@ -46,11 +46,11 @@ Detalle de cada paso a mano: [GUIA_PASO_A_PASO.md](GUIA_PASO_A_PASO.md) · Resum
 | WhatsApp falla "a veces" | El congelador duerme **Servicios de Google Play** (FCM) | `MILLET_NO_RESTRICT_APP`; el **guardian** lo mantiene |
 | Waze "intenta hablar" y no se oye | No hay motor de texto a voz | Script 12 (Voz de Google) |
 | Asistente vuelve a XiaoAI tras reiniciar | HyperOS lo resetea en cada arranque | Guardian (`GEMINI=1`) |
-| Mantener pulsado abre Gemini pero el sistema sigue con XiaoAI | El rol de asistente no cambió | Opción 18 (o el guardian lo corrige solo) |
+| Mantener pulsado abre Gemini pero el sistema sigue con XiaoAI | El rol de asistente no cambió | Opción 8 (o el guardian lo corrige solo) |
 | En Ajustes solo sale la wallet china | Valor por defecto de la ROM | Script 15 |
-| Doble pulsación del botón abre Mi Pay | Ajustes no ofrece Google Wallet | Opción 18 + `WALLET_DOBLE=1` en el guardian |
-| Al bajar dos veces el volumen hace una foto | Atajo de cámara de serie | Opción 18 |
-| El reloj de inicio muestra la hora de China | Reloj doble con ciudad de origen Shanghái | Opción 18 |
+| Doble pulsación del botón abre Mi Pay | Ajustes no ofrece Google Wallet | Opción 9 + `WALLET_DOBLE=1` en el guardian |
+| Al bajar dos veces el volumen hace una foto | Atajo de cámara de serie | Opción 11 |
+| El reloj de inicio muestra la hora de China | Reloj doble con ciudad de origen Shanghái | Opción 11 |
 | Llamada de **WhatsApp** no se coge con el botón del casco/intercomunicador | WhatsApp no se integra con el sistema de llamadas en esta ROM: usa una "llamada virtual" solo para el tono y el botón la cuelga | Sin solución por ajustes: coger desde la pantalla. Las llamadas normales sí funcionan |
 | La llamada va a otro auricular | Varios dispositivos de llamadas conectados (p. ej. gafas con altavoz) | Desconectar los que no uses al ir en moto |
 | El guardian no arranca tras reiniciar fuera de casa | Shizuku solo arranca en WiFi de confianza | Volver a esa WiFi o conectar por cable |

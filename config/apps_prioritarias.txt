@@ -3,7 +3,7 @@
 #  aunque el móvil esté bloqueado.
 #  - Una app por línea (nombre de paquete). Lo que va tras '#' se ignora.
 #  - Si una app no está instalada, se salta sin error.
-#  - Para saber el paquete de una app: opción "Buscar paquete" del menú.
+#  - Para saber el paquete de una app: menú, opción 12 → "Buscar app".
 # =====================================================================
 # --- Mensajería ---
 com.whatsapp                      # WhatsApp
