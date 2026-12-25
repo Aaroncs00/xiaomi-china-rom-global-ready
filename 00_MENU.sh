@@ -22,6 +22,7 @@ while true; do
   15) Google Wallet como app de pago NFC
   17) Guardian ............................. ⭐ mantiene todo tras reiniciar (Termux + Shizuku, gratis)
   18) Ajustes extra: reloj doble, foto con volumen, Wallet con doble pulsación, navegador...
+  19) Asistente de voz Meta compatible con WhatsApp (gafas: «Oye Meta, llama a…»)
 
   ANTIGUO
   13) Protección con MacroDroid ............ sustituido por el Guardian (17)

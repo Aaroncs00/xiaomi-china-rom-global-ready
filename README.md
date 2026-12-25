@@ -35,6 +35,7 @@ It should work on other Xiaomi / Redmi / POCO phones with a China ROM and HyperO
 | Double-press of the power button opens Mi Pay | Settings only offers Mi Pay / Alipay / WeChat | Hidden value `launch_QAW_wallet` → **opens Google Wallet** (option 18 + guardian) |
 | Home-screen clock shows **China time** next to yours | "Dual clock" with Shanghai as home city | Local time only (option 18) |
 | Double-press volume-down **takes a photo** | Camera shortcut enabled by default | Turned off (option 18) |
+| "Hey Meta, call X" (smart glasses) calls on WhatsApp but **nobody hears you** until you open WhatsApp | Android blocks WhatsApp from opening its call screen in the background, so it also blocks its microphone | Exemption for WhatsApp (and Meta AI) to open in the background (option 19) — works with the phone locked |
 | Google Calendar isn't shown in Xiaomi Calendar or on the rear screen | Calendars hidden by default | Makes them visible (script 6) |
 
 ## 🚀 Quick start
@@ -108,6 +109,7 @@ To find an app's package name: Menu → option 9 → `buscar` (search).
 | `15_wallet_nfc.sh` (15) | Google Wallet as default NFC payment app (when only the Chinese wallet is offered) | Yes |
 | `17_guardian.sh` (17) | ⭐ Installs the **guardian** (see below) | Yes |
 | `18_ajustes_extra.sh` (18) | Asks one by one: local-time-only clock, no photo on volume double-press, Google as assistant role, no Chinese lock-screen wallpaper carousel, **power double-press → Google Wallet**, default browser | Yes |
+| `19_asistente_voz_meta.sh` (19) | **Meta voice assistant compatible with WhatsApp**: "Hey Meta, call X" on WhatsApp works with the phone locked (smart glasses) | Yes |
 | `13_macrodroid_antiguo.sh` (13) | *Legacy* MacroDroid method | Yes |
 | `99_revertir.sh` (99) | Undoes everything the kit changed on THAT phone | Yes |
 
@@ -134,6 +136,7 @@ Configuration: [`guardian/guardian.conf`](guardian/guardian.conf) · Guide: [gua
 | Notifications fail only sometimes | Check the guardian: `adb shell sh /data/local/tmp/guardian.sh status` → must say **ACTIVO**. |
 | Gemini can't be set as assistant | Open the **Google app** once, then run option 14 again. |
 | Waze is silent over Bluetooth | Option 12, and in Waze → Voice & sound → "Play sound to phone speaker" **off**. |
+| Voice-started WhatsApp calls have no microphone | Option 19. Quick fix mid-call: tap the WhatsApp call notification. |
 | Guardian doesn't start after a reboot | Shizuku only auto-starts on a **trusted Wi-Fi** (wireless debugging). See the [guardian guide](guardian/GUIA_GUARDIAN.md#problemas-encontrados-y-solución--móvil-de-pruebas-9-dic-2026). |
 
 ## 🚧 Known limitations

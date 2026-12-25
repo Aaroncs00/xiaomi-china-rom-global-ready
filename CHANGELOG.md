@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-25 — Meta voice assistant compatible with WhatsApp
+- New option 19 (`19_asistente_voz_meta.sh`): "Hey Meta, call X" on WhatsApp had no microphone with the phone locked (Android blocked WhatsApp's call screen from opening in the background). Fix: `SYSTEM_EXEMPT_FROM_ACTIVITY_BG_START_RESTRICTION` for WhatsApp, plus call/mic permissions for Meta AI. Reversible with option 99.
+
 ## 2026-12-20 — Tidy-up
 - Script numbers now match menu options (option 3 → `03_…sh`, option 17 → `17_…sh`); the menu finds scripts by number.
 - Guides moved to `docs/`; all scripts executable; badges, changelog and MIT license.
